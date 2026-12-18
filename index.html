@@ -6,104 +6,241 @@
   <title>You are invited to the picnic</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Enchanted background -->
-  <div class="sky" aria-hidden="true">
-    <div class="moon"></div>
-    <div id="sparkles"></div>
-  </div>
+  <!-- shared SVG defs (halftone patterns + masks) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <circle cx="4.5" cy="4.5" r="2.6" fill="#2b1d14" />
+      </pattern>
+      <pattern id="dotsSepia" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <circle cx="4.5" cy="4.5" r="2.3" fill="#7a5530" />
+      </pattern>
+      <pattern id="dotsGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <circle cx="4" cy="4" r="2.2" fill="#6f8a4b" />
+      </pattern>
+      <radialGradient id="fadeR" cx="50%" cy="50%" r="60%">
+        <stop offset="0" stop-color="#fff" stop-opacity="0.15" />
+        <stop offset="1" stop-color="#fff" stop-opacity="1" />
+      </radialGradient>
+      <mask id="halftoneMask"><rect x="-50" y="-50" width="900" height="900" fill="url(#fadeR)" /></mask>
+    </defs>
+  </svg>
 
-  <!-- ============ SCENE 1: THE CARD ============ -->
-  <main id="scene-card" class="scene active">
-    <div class="card-wrap">
-      <div class="card" id="card">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
 
-        <!-- Inside right page -->
-        <section class="inside">
-          <div class="panel" id="panel-ask">
-            <p class="script">You are invited to the picnic.</p>
+  <!-- ========== INTRO ========== -->
+  <main id="intro" class="intro">
+    <div class="sky" id="sky" aria-hidden="true"></div>
+
+    <div class="book" id="book">
+      <!-- inside page -->
+      <section class="page">
+        <div class="page-border">
+
+          <!-- view: invitation -->
+          <div class="view active" id="viewInvite">
+            <p class="ornament">❦ ✦ ❦</p>
+            <h1 class="invite-title">You are invited<br />to the picnic.</h1>
             <p class="ask">Will you come?</p>
             <div class="choices">
-              <button class="btn yes" id="btn-yes">Yes</button>
-              <button class="btn no" id="btn-no">No</button>
+              <button class="btn btn-yes" id="btnYes">Yes</button>
+              <button class="btn btn-no" id="btnNo">No</button>
             </div>
+            <p class="ornament small">✿ ⚘ ✿</p>
           </div>
 
-          <div class="panel hidden" id="panel-lock">
-            <p class="lock-title">The picnic box is locked</p>
-            <div class="wheels" id="wheels">
-              <div class="wheel" data-i="0"><button class="up" aria-label="up">▲</button><span>0</span><button class="down" aria-label="down">▼</button></div>
-              <div class="wheel" data-i="1"><button class="up" aria-label="up">▲</button><span>0</span><button class="down" aria-label="down">▼</button></div>
-              <div class="wheel" data-i="2"><button class="up" aria-label="up">▲</button><span>0</span><button class="down" aria-label="down">▼</button></div>
-              <div class="wheel" data-i="3"><button class="up" aria-label="up">▲</button><span>0</span><button class="down" aria-label="down">▼</button></div>
+          <!-- view: lock -->
+          <div class="view" id="viewLock">
+            <p class="ornament">❦ ✦ ❦</p>
+            <h2 class="lock-title">The picnic box is locked</h2>
+            <div class="lock-icon" aria-hidden="true">🔒</div>
+            <p class="clue">Clue: anniversary natin</p>
+            <div class="code" id="code">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="digit 1" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="digit 2" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="digit 3" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="digit 4" />
             </div>
-            <p class="clue">clue: anniversary natin</p>
-            <button class="btn open" id="btn-unlock">Open the box</button>
-            <p class="lock-msg" id="lock-msg" aria-live="polite"></p>
+            <p class="error" id="codeError" role="alert"></p>
+            <button class="btn btn-yes" id="btnUnlock">Unlock</button>
           </div>
-        </section>
 
-        <!-- Left page (back of the cover) -->
-        <section class="leaf" id="leaf">
-          <div class="face front" id="cover">
-            <div class="cover-art">
-              <div class="seal">✦</div>
-              <p class="cover-title">An Invitation</p>
-              <p class="cover-hint">tap to open</p>
+          <!-- view: no -->
+          <div class="view" id="viewNo">
+            <h2 class="lock-title">Hmp. 😤</h2>
+            <div class="angry-wrap">
+              <!-- drop your own gif at assets/angry.gif; the face below is the fallback -->
+              <img id="angryGif" src="assets/angry.gif" alt="angry" />
+              <div class="angry-face" id="angryFace" aria-hidden="true">
+                <div class="brow l"></div><div class="brow r"></div>
+                <div class="eye l"></div><div class="eye r"></div>
+                <div class="mouth"></div>
+                <span class="steam s1">💢</span><span class="steam s2">💢</span>
+              </div>
             </div>
+            <p class="ask">Are you sure?</p>
+            <button class="btn btn-yes" id="btnBack">Let me reconsider</button>
           </div>
-          <div class="face back">
-            <div class="vines" aria-hidden="true">❦</div>
-            <p class="back-text">Once upon a time,<br />under a quiet sky,<br />a blanket was laid<br />just for you.</p>
-          </div>
-        </section>
 
-      </div>
+        </div>
+      </section>
+
+      <!-- cover (opens like a card) -->
+      <button class="cover" id="cover" aria-label="Open the invitation">
+        <div class="cover-front">
+          <div class="cover-frame">
+            <p class="cover-small">once upon a picnic…</p>
+            <div class="seal"><span>♡</span></div>
+            <p class="cover-title">An Invitation</p>
+            <p class="cover-hint">tap to open</p>
+          </div>
+        </div>
+        <div class="cover-back"></div>
+      </button>
     </div>
   </main>
 
-  <!-- ============ SAD / ANGRY RESPONSE ============ -->
-  <div id="no-modal" class="modal hidden">
-    <div class="modal-box">
-      <img id="angry-gif" src="assets/angry.gif" alt="Angry reaction" />
-      <div id="angry-fallback" class="angry-fallback hidden">😠</div>
-      <p>Hmp. Try again?</p>
-      <button class="btn yes" id="btn-retry">Let me think again</button>
-    </div>
-  </div>
-
-  <!-- ============ SCENE 2: THE PICNIC ============ -->
-  <main id="scene-picnic" class="scene">
-    <div class="stage" id="stage">
-      <img src="assets/picnic.jpg" alt="Picnic blanket with a game controller, a letter and a camera" class="stage-img" />
-      <button class="hotspot" id="item-controller" data-item="controller" aria-label="Game controller"></button>
-      <button class="hotspot" id="item-letter" data-item="letter" aria-label="Letter"></button>
-      <button class="hotspot" id="item-camera" data-item="camera" aria-label="Camera"></button>
-    </div>
-  </main>
-
-  <!-- ============ MUSIC BOX ============ -->
-  <aside id="musicbox" class="musicbox" aria-label="Music box">
-    <div class="box-body">
-      <div class="vinyl" id="vinyl" role="button" tabindex="0" aria-label="Play or pause music">
-        <div class="grooves"></div>
+  <!-- ========== MUSIC BOX / VINYL ========== -->
+  <aside class="player" id="player" aria-label="Music box">
+    <button class="vinyl-btn" id="vinylBtn" aria-label="Play or pause music">
+      <div class="vinyl" id="vinyl">
         <div class="label"><span>♪</span></div>
       </div>
       <div class="tonearm" id="tonearm"></div>
+    </button>
+    <div class="player-info">
+      <p class="track" id="trackTitle">♪</p>
+      <div class="player-ctrl">
+        <button id="prevBtn" aria-label="Previous song">⏮</button>
+        <button id="playBtn" aria-label="Play or pause">⏸</button>
+        <button id="nextBtn" aria-label="Next song">⏭</button>
+      </div>
     </div>
-    <div class="box-controls">
-      <button id="btn-prev" aria-label="Previous song">⏮</button>
-      <button id="btn-play" aria-label="Play or pause">⏸</button>
-      <button id="btn-next" aria-label="Next song">⏭</button>
-    </div>
-    <p class="now" id="now-playing">♪</p>
   </aside>
 
-  <audio id="player" preload="auto"></audio>
+  <!-- ========== PICNIC BOX OPENING ========== -->
+  <div class="hamper-overlay" id="hamperOverlay" aria-hidden="true">
+    <div class="rays"></div>
+    <div class="hamper" id="hamper">
+      <div class="lid"><div class="handle"></div></div>
+      <div class="body"><div class="strap"></div></div>
+    </div>
+    <p class="hamper-text">Unlocked ✦</p>
+  </div>
+
+  <!-- ========== PICNIC SCENE ========== -->
+  <section class="scene" id="scene" aria-label="The picnic">
+    <div class="stage" id="stage">
+      <div class="grass"></div>
+      <div class="blanket"></div>
+
+      <div class="flower f-daisy" data-flower="daisy"></div>
+      <div class="flower f-aster" data-flower="aster"></div>
+      <div class="flower f-hibiscus" data-flower="hibiscus"></div>
+
+      <!-- Controller -->
+      <button class="sticker s-controller" data-item="controller" aria-label="Controller">
+        <svg viewBox="0 0 640 470" xmlns="http://www.w3.org/2000/svg">
+          <path id="ctrlShape" d="M170 70C215 38 265 62 320 62C375 62 425 38 470 70C545 80 590 205 600 305C610 395 555 440 505 398C462 360 442 322 400 322L240 322C198 322 178 360 135 398C85 440 30 395 40 305C50 205 95 80 170 70Z" fill="#f3e3c8" stroke="#f3e3c8" stroke-width="34" stroke-linejoin="round"/>
+          <path d="M170 70C215 38 265 62 320 62C375 62 425 38 470 70C545 80 590 205 600 305C610 395 555 440 505 398C462 360 442 322 400 322L240 322C198 322 178 360 135 398C85 440 30 395 40 305C50 205 95 80 170 70Z" fill="#ecd3ad"/>
+          <g mask="url(#halftoneMask)"><rect x="0" y="0" width="640" height="470" fill="url(#dots)" opacity=".55" /></g>
+          <!-- sticks -->
+          <g class="c-stick"><circle cx="215" cy="195" r="52" fill="#1d130d"/><circle cx="215" cy="195" r="30" fill="url(#dots)" opacity=".0"/></g>
+          <g class="c-stick"><circle cx="425" cy="195" r="52" fill="#1d130d"/></g>
+          <circle cx="320" cy="205" r="42" fill="#1d130d" class="c-center"/>
+          <!-- dpad + buttons -->
+          <g fill="#1d130d" class="c-btns">
+            <circle cx="150" cy="115" r="17"/><circle cx="118" cy="140" r="14"/><circle cx="182" cy="140" r="14"/>
+            <circle cx="490" cy="108" r="16"/><circle cx="522" cy="135" r="16"/><circle cx="458" cy="135" r="16"/><circle cx="490" cy="162" r="16"/>
+          </g>
+          <!-- grips shading -->
+          <path d="M118 300C95 340 90 380 110 385" fill="none" stroke="#1d130d" stroke-width="22" stroke-linecap="round" opacity=".85"/>
+          <path d="M522 300C545 340 550 380 530 385" fill="none" stroke="#1d130d" stroke-width="22" stroke-linecap="round" opacity=".85"/>
+          <path d="M255 290C300 270 340 310 385 285" fill="none" stroke="#1d130d" stroke-width="16" stroke-linecap="round" opacity=".7"/>
+          <!-- orange doodles -->
+          <g fill="none" stroke="#e0762f" stroke-width="7" stroke-linecap="round">
+            <path d="M175 52c12-14 28-14 36 0s26 12 34-2"/>
+            <path d="M400 54c12-14 28-14 36 0s26 12 34-2"/>
+          </g>
+          <g fill="#e0762f" class="c-star">
+            <path d="M52 205l22 18 28-6-14 24 14 24-28-6-22 18-6-28-26-12 26-12z"/>
+            <path d="M470 335l20 14 24-6-12 20 12 22-24-6-20 14-4-24-22-10 22-10z"/>
+          </g>
+        </svg>
+        <span class="tag">play</span>
+      </button>
+
+      <!-- Letter -->
+      <button class="sticker s-letter" data-item="letter" aria-label="Letter">
+        <svg viewBox="0 0 700 600" xmlns="http://www.w3.org/2000/svg">
+          <!-- leaf sprigs -->
+          <g class="l-leaf">
+            <path d="M60 130C90 60 150 30 190 20C180 80 140 130 60 130Z" fill="#dfe6c8" stroke="#f3e3c8" stroke-width="22" stroke-linejoin="round" paint-order="stroke"/>
+            <path d="M60 130C90 60 150 30 190 20C180 80 140 130 60 130Z" fill="url(#dotsGreen)"/>
+            <path d="M650 360C620 300 590 270 560 255C560 310 590 350 650 360Z" fill="#dfe6c8" stroke="#f3e3c8" stroke-width="22" stroke-linejoin="round" paint-order="stroke"/>
+            <path d="M650 360C620 300 590 270 560 255C560 310 590 350 650 360Z" fill="url(#dotsGreen)"/>
+          </g>
+          <!-- paper -->
+          <g class="l-paper">
+            <rect x="330" y="30" width="300" height="400" rx="26" fill="#f3e3c8" stroke="#f3e3c8" stroke-width="34" stroke-linejoin="round"/>
+            <rect x="330" y="30" width="300" height="400" rx="26" fill="#f6ead2"/>
+            <g mask="url(#halftoneMask)"><rect x="330" y="30" width="300" height="400" fill="url(#dotsSepia)" opacity=".55"/></g>
+            <g fill="none" stroke="#5b3d22" stroke-width="5" stroke-linecap="round" opacity=".75">
+              <path d="M370 85c30-14 50 8 80-6s50 6 90-4"/><path d="M370 125h200"/><path d="M370 165h230"/><path d="M370 205h180"/><path d="M370 245h210"/>
+            </g>
+          </g>
+          <!-- envelope -->
+          <g class="l-env">
+            <path d="M40 220L330 150L470 300L420 520L70 520Z" fill="#f3e3c8" stroke="#f3e3c8" stroke-width="34" stroke-linejoin="round"/>
+            <rect x="60" y="230" width="380" height="290" rx="10" fill="#efdcb8"/>
+            <g mask="url(#halftoneMask)"><rect x="60" y="230" width="380" height="290" fill="url(#dotsSepia)" opacity=".5"/></g>
+            <path class="l-flap" d="M60 235L250 400L440 235Z" fill="#e6cfa4" stroke="#b08a58" stroke-width="3"/>
+            <path d="M60 520L220 380M440 520L280 380" stroke="#b08a58" stroke-width="3" fill="none"/>
+            <!-- wax seal -->
+            <circle cx="250" cy="395" r="48" fill="#7b3a22"/><circle cx="250" cy="395" r="34" fill="none" stroke="#a5583a" stroke-width="4"/>
+            <!-- sprig -->
+            <g stroke="#9c3b2c" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M215 330l-8-40M230 325l2-45M246 330l16-42"/>
+            </g>
+            <g fill="#a8372b"><circle cx="207" cy="288" r="5"/><circle cx="232" cy="280" r="5"/><circle cx="262" cy="288" r="5"/><circle cx="195" cy="305" r="4"/><circle cx="275" cy="305" r="4"/></g>
+          </g>
+        </svg>
+        <span class="tag">read</span>
+      </button>
+
+      <!-- Camera -->
+      <button class="sticker s-camera" data-item="camera" aria-label="Camera">
+        <svg viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="80" width="620" height="380" rx="46" fill="#dfe3d3" stroke="#dfe3d3" stroke-width="40" stroke-linejoin="round"/>
+          <rect x="60" y="100" width="580" height="340" rx="40" fill="#5a5750"/>
+          <g mask="url(#halftoneMask)"><rect x="60" y="100" width="580" height="340" fill="url(#dots)" opacity=".85"/></g>
+          <rect x="60" y="100" width="580" height="90" rx="40" fill="#ece5cf" opacity=".28"/>
+          <!-- lens -->
+          <g class="cam-lens">
+            <circle cx="430" cy="290" r="140" fill="#2d2a25"/>
+            <circle cx="430" cy="290" r="108" fill="#4c4a43"/>
+            <circle cx="430" cy="290" r="72" fill="#1c1a16"/>
+            <circle cx="405" cy="265" r="22" fill="#d6cfb8" opacity=".5"/>
+            <path d="M300 245C330 150 440 135 510 170" fill="none" stroke="#efb135" stroke-width="12" stroke-linecap="round"/>
+            <path d="M340 380C400 440 500 430 540 365" fill="none" stroke="#efb135" stroke-width="12" stroke-linecap="round"/>
+          </g>
+          <!-- orange accents -->
+          <rect x="160" y="62" width="64" height="40" rx="6" fill="#efb135" transform="rotate(-8 190 82)"/>
+          <rect x="460" y="395" width="74" height="54" rx="6" fill="#efb135" class="cam-flash" transform="rotate(-6 497 422)"/>
+          <path d="M90 130V400" stroke="#efb135" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+        <span class="tag">snap</span>
+      </button>
+    </div>
+    <div class="flash" id="flash"></div>
+  </section>
+
   <script src="script.js"></script>
 </body>
 </html>

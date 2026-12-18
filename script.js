@@ -1,198 +1,225 @@
-/* =========================================================
-   SETTINGS — edit these
-   ========================================================= */
-
-// Add your songs here later. Put the files in /assets/ and list them:
-// { title: "Song name", src: "assets/song1.mp3" }
-const SONGS = [
-  // { title: "First song", src: "assets/song1.mp3" },
-  // { title: "Second song", src: "assets/song2.mp3" },
-];
+/* ============ Picnic invitation ============ */
 
 const SECRET_CODE = "1023";
 
-// What happens when she taps each picnic item. Fill these in later.
-const ACTIONS = {
-  controller() { console.log("controller clicked"); },
-  letter()     { console.log("letter clicked"); },
-  camera()     { console.log("camera clicked"); },
+/* ---- Your songs: put the files in a /songs folder and edit this list ---- */
+const playlist = [
+  { title: "Song 1", src: "songs/song1.mp3" },
+  { title: "Song 2", src: "songs/song2.mp3" },
+  { title: "Song 3", src: "songs/song3.mp3" },
+];
+
+/* ---- What happens when you click the picnic items (to be filled in later) ---- */
+const actions = {
+  controller() { /* TODO: controller action */ },
+  letter()     { /* TODO: letter action */ },
+  camera()     { /* TODO: camera action */ },
 };
 
-/* =========================================================
-   Helpers
-   ========================================================= */
-const $ = (id) => document.getElementById(id);
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-/* ---------- Magical background ---------- */
-(function makeSparkles() {
-  const box = $("sparkles");
-  for (let i = 0; i < 70; i++) {
-    const s = document.createElement("div");
-    s.className = "spark";
-    const size = Math.random() * 3 + 1;
-    s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${size}px;height:${size}px;--d:${3 + Math.random() * 4}s;--delay:${Math.random() * 5}s`;
-    box.appendChild(s);
+/* ---------- ambient sky (stars + fireflies) ---------- */
+(function buildSky() {
+  const sky = $("#sky");
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement("span");
+    s.className = "star";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.setProperty("--d", 2 + Math.random() * 4 + "s");
+    s.style.animationDelay = -Math.random() * 4 + "s";
+    sky.appendChild(s);
   }
   for (let i = 0; i < 14; i++) {
-    const f = document.createElement("div");
-    f.className = "spark firefly";
-    f.style.cssText = `left:${Math.random() * 100}%;top:${40 + Math.random() * 60}%;width:6px;height:6px;--d:${10 + Math.random() * 10}s;--delay:${Math.random() * 6}s`;
-    box.appendChild(f);
+    const f = document.createElement("span");
+    f.className = "firefly";
+    f.style.left = Math.random() * 100 + "%";
+    f.style.top = 30 + Math.random() * 70 + "%";
+    f.style.setProperty("--x", (Math.random() - 0.5) * 160 + "px");
+    f.style.setProperty("--y", -40 - Math.random() * 120 + "px");
+    f.style.setProperty("--d", 9 + Math.random() * 10 + "s");
+    f.style.animationDelay = -Math.random() * 8 + "s, " + -Math.random() * 2 + "s";
+    sky.appendChild(f);
   }
 })();
 
-/* =========================================================
-   Music box
-   ========================================================= */
-const player = $("player");
-const musicbox = $("musicbox");
-const nowPlaying = $("now-playing");
-const btnPlay = $("btn-play");
-let songIndex = 0;
+/* ---------- flowers (daisy, aster, hibiscus) ---------- */
+(function buildFlowers() {
+  const petals = (n, rx, ry, cy, fill, stroke) =>
+    Array.from({ length: n }, (_, i) =>
+      `<ellipse cx="100" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" transform="rotate(${(360 / n) * i} 100 100)"/>`
+    ).join("");
 
-function loadSong(i) {
-  if (!SONGS.length) { nowPlaying.textContent = "♪ songs coming soon"; return; }
-  songIndex = (i + SONGS.length) % SONGS.length;
-  player.src = SONGS[songIndex].src;
-  nowPlaying.textContent = "♪ " + SONGS[songIndex].title;
+  const flowers = {
+    daisy: `<svg viewBox="0 0 200 200">${petals(16, 12, 40, 52, "#fffdf6", "#d9d2bd")}
+      <circle cx="100" cy="100" r="26" fill="#f2b81c"/><circle cx="100" cy="100" r="26" fill="none" stroke="#c98c0c" stroke-width="3" stroke-dasharray="2 5"/></svg>`,
+    aster: `<svg viewBox="0 0 200 200">${petals(22, 6, 44, 50, "#a9a7ee", "#7f7bd0")}
+      <circle cx="100" cy="100" r="20" fill="#f6c640"/><circle cx="100" cy="100" r="20" fill="none" stroke="#c98c0c" stroke-width="3" stroke-dasharray="2 4"/></svg>`,
+    hibiscus: `<svg viewBox="0 0 200 200">${Array.from({ length: 5 }, (_, i) =>
+        `<path d="M100 100C60 80 50 30 100 14C150 30 140 80 100 100Z" fill="#f6e08a" stroke="#d3b95a" stroke-width="2" transform="rotate(${72 * i} 100 100)"/>`
+      ).join("")}
+      <circle cx="100" cy="100" r="20" fill="#b3202a"/><path d="M100 100L100 52" stroke="#e9c25a" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="100" cy="50" r="6" fill="#f6c640"/></svg>`,
+  };
+  $$("[data-flower]").forEach((el) => (el.innerHTML = flowers[el.dataset.flower]));
+})();
+
+/* ---------- music box ---------- */
+const audio = new Audio();
+audio.preload = "auto";
+let trackIndex = 0;
+const player = $("#player");
+const vinyl = $("#vinyl");
+const tonearm = $("#tonearm");
+const playBtn = $("#playBtn");
+const trackTitle = $("#trackTitle");
+
+function loadTrack(i) {
+  trackIndex = (i + playlist.length) % playlist.length;
+  audio.src = playlist[trackIndex].src;
+  trackTitle.textContent = "♪ " + playlist[trackIndex].title;
 }
-
 function setPlaying(on) {
-  musicbox.classList.toggle("playing", on);
-  btnPlay.textContent = on ? "⏸" : "▶";
+  vinyl.classList.toggle("playing", on);
+  tonearm.classList.toggle("on", on);
+  playBtn.textContent = on ? "⏸" : "▶";
 }
-
 function play() {
-  if (!SONGS.length) return;
-  player.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+  const p = audio.play();
+  if (p && p.catch) p.catch(() => setPlaying(false));
 }
-function pause() { player.pause(); setPlaying(false); }
-function toggle() { player.paused ? play() : pause(); }
+function toggle() { audio.paused ? play() : audio.pause(); }
 
-function next() { loadSong(songIndex + 1); play(); }
-function prev() { loadSong(songIndex - 1); play(); }
+audio.addEventListener("play", () => setPlaying(true));
+audio.addEventListener("pause", () => setPlaying(false));
+audio.addEventListener("ended", () => { loadTrack(trackIndex + 1); play(); });
+audio.addEventListener("error", () => setPlaying(false)); // e.g. song file not added yet
 
-player.addEventListener("ended", next);
-btnPlay.addEventListener("click", toggle);
-$("btn-next").addEventListener("click", next);
-$("btn-prev").addEventListener("click", prev);
-$("vinyl").addEventListener("click", toggle);
-$("vinyl").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
-});
+$("#vinylBtn").addEventListener("click", toggle);
+playBtn.addEventListener("click", toggle);
+$("#nextBtn").addEventListener("click", () => { loadTrack(trackIndex + 1); play(); });
+$("#prevBtn").addEventListener("click", () => { loadTrack(trackIndex - 1); play(); });
+loadTrack(0);
 
-function revealMusicBox() {
-  musicbox.classList.add("show");
-  loadSong(0);
-  // Opening the card is a user click, so browsers allow autoplay here.
-  play();
-  // If there are no songs yet, still let the vinyl spin for the vibe.
-  if (!SONGS.length) setPlaying(true);
-}
-
-/* =========================================================
-   Card
-   ========================================================= */
-const card = $("card");
+/* ---------- open the card ---------- */
+const book = $("#book");
+const cover = $("#cover");
 let opened = false;
 
-function openCard() {
+cover.addEventListener("click", () => {
   if (opened) return;
   opened = true;
-  card.classList.add("open");
-  setTimeout(revealMusicBox, 700);
+  cover.classList.add("opened");
+  book.classList.add("open");
+  play(); // starts the first song (must run inside the click for autoplay rules)
+  setTimeout(() => player.classList.add("pop"), 900); // the vinyl pops out on the side
+});
+
+/* ---------- views: invite / lock / no ---------- */
+function showView(id) {
+  $$(".view").forEach((v) => v.classList.toggle("active", v.id === id));
 }
-$("leaf").addEventListener("click", openCard);
-
-/* ---------- Yes / No ---------- */
-$("btn-yes").addEventListener("click", () => {
-  $("panel-ask").classList.add("hidden");
-  $("panel-lock").classList.remove("hidden");
+$("#btnYes").addEventListener("click", () => {
+  showView("viewLock");
+  setTimeout(() => digits[0].focus(), 300);
 });
-
-const noModal = $("no-modal");
-const gif = $("angry-gif");
-gif.addEventListener("error", () => {
-  gif.classList.add("hidden");
-  $("angry-fallback").classList.remove("hidden");
+$("#btnNo").addEventListener("click", () => {
+  const img = $("#angryGif");
+  const wrap = $(".angry-wrap");
+  // use the gif only if it actually loads, otherwise the animated face shows
+  wrap.classList.remove("has-gif");
+  const test = new Image();
+  test.onload = () => wrap.classList.add("has-gif");
+  test.src = img.getAttribute("src");
+  showView("viewNo");
 });
-$("btn-no").addEventListener("click", () => noModal.classList.remove("hidden"));
-$("btn-retry").addEventListener("click", () => noModal.classList.add("hidden"));
+$("#btnBack").addEventListener("click", () => showView("viewInvite"));
 
-/* =========================================================
-   Lock code
-   ========================================================= */
-const digits = [0, 0, 0, 0];
-const wheelEls = document.querySelectorAll(".wheel");
+/* ---------- lock code ---------- */
+const codeBox = $("#code");
+const digits = $$("input", codeBox);
+const errorEl = $("#codeError");
 
-wheelEls.forEach((w) => {
-  const i = Number(w.dataset.i);
-  const span = w.querySelector("span");
-  const set = (d) => { digits[i] = (d + 10) % 10; span.textContent = digits[i]; };
-  w.querySelector(".up").addEventListener("click", () => set(digits[i] + 1));
-  w.querySelector(".down").addEventListener("click", () => set(digits[i] - 1));
+digits.forEach((inp, i) => {
+  inp.addEventListener("input", () => {
+    inp.value = inp.value.replace(/\D/g, "").slice(-1);
+    errorEl.textContent = "";
+    if (inp.value && i < digits.length - 1) digits[i + 1].focus();
+    if (digits.every((d) => d.value)) checkCode();
+  });
+  inp.addEventListener("keydown", (e) => {
+    if (e.key === "Backspace" && !inp.value && i > 0) digits[i - 1].focus();
+    if (e.key === "Enter") checkCode();
+  });
+  inp.addEventListener("paste", (e) => {
+    e.preventDefault();
+    const text = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 4);
+    text.split("").forEach((c, k) => (digits[k].value = c));
+    if (text.length === 4) checkCode();
+  });
 });
+$("#btnUnlock").addEventListener("click", checkCode);
 
-const wheelsBox = $("wheels");
-const lockMsg = $("lock-msg");
-
-$("btn-unlock").addEventListener("click", () => {
-  if (digits.join("") === SECRET_CODE) {
-    wheelsBox.classList.add("good");
-    lockMsg.textContent = "Click! The box opens…";
-    setTimeout(showPicnic, 1100);
+function checkCode() {
+  const value = digits.map((d) => d.value).join("");
+  if (value.length < 4) { errorEl.textContent = "Kulang pa ang code…"; return; }
+  if (value === SECRET_CODE) {
+    openPicnicBox();
   } else {
-    wheelsBox.classList.remove("shake");
-    void wheelsBox.offsetWidth; // restart animation
-    wheelsBox.classList.add("shake");
-    lockMsg.textContent = "Hmm, that's not it. Read the clue again.";
+    errorEl.textContent = "Hindi pa yan… try again 💭";
+    codeBox.classList.remove("shake");
+    void codeBox.offsetWidth;
+    codeBox.classList.add("shake");
+    digits.forEach((d) => (d.value = ""));
+    digits[0].focus();
   }
-});
+}
 
-/* =========================================================
-   Picnic scene
-   ========================================================= */
-function showPicnic() {
-  $("scene-card").classList.remove("active");
+/* ---------- picnic box opens → scene ---------- */
+function openPicnicBox() {
+  const overlay = $("#hamperOverlay");
+  overlay.classList.add("show");
+  setTimeout(() => overlay.classList.add("open"), 500);
   setTimeout(() => {
-    $("scene-picnic").classList.add("active");
-    setTimeout(() => $("stage").classList.add("ready"), 1300);
-  }, 700);
+    $("#scene").classList.add("show");
+    $("#intro").classList.add("gone");
+    overlay.classList.add("out");
+  }, 3200);
+  setTimeout(() => overlay.classList.remove("show", "open", "out"), 4300);
 }
 
-function sparkleBurst(el) {
-  const stage = $("stage");
-  const s = stage.getBoundingClientRect();
-  const r = el.getBoundingClientRect();
-  const cx = r.left - s.left + r.width / 2;
-  const cy = r.top - s.top + r.height / 2;
-  const icons = ["✦", "✧", "✿", "❀", "♡"];
-  for (let i = 0; i < 12; i++) {
-    const b = document.createElement("span");
-    b.className = "burst";
-    b.textContent = icons[i % icons.length];
-    const angle = (Math.PI * 2 * i) / 12;
-    const dist = 70 + Math.random() * 60;
-    b.style.left = cx + "px";
-    b.style.top = cy + "px";
-    b.style.setProperty("--x", Math.cos(angle) * dist + "px");
-    b.style.setProperty("--y", Math.sin(angle) * dist + "px");
-    b.style.color = i % 2 ? "#f6d58a" : "#f3b8c9";
-    stage.appendChild(b);
-    setTimeout(() => b.remove(), 950);
+/* ---------- clickable picnic items ---------- */
+function sparkles(x, y) {
+  for (let i = 0; i < 10; i++) {
+    const s = document.createElement("span");
+    s.className = "spark";
+    s.textContent = ["✦", "✧", "❀", "♡"][i % 4];
+    s.style.left = x + "px";
+    s.style.top = y + "px";
+    const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
+    s.style.setProperty("--dx", Math.cos(a) * d + "px");
+    s.style.setProperty("--dy", Math.sin(a) * d + "px");
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 950);
   }
 }
 
-document.querySelectorAll(".hotspot").forEach((el) => {
-  el.addEventListener("click", () => {
+$$(".sticker").forEach((el) => {
+  el.addEventListener("click", (e) => {
+    const name = el.dataset.item;
     el.classList.remove("clicked");
     void el.offsetWidth;
     el.classList.add("clicked");
-    sparkleBurst(el);
-    const fn = ACTIONS[el.dataset.item];
-    if (fn) setTimeout(fn, 500);
-  });
-  el.addEventListener("animationend", (e) => {
-    if (e.animationName === "wiggle") el.classList.remove("clicked");
+    setTimeout(() => el.classList.remove("clicked"), 1000);
+
+    if (name === "camera") {
+      const f = $("#flash");
+      f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+    }
+    const r = el.getBoundingClientRect();
+    sparkles(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
+
+    if (typeof actions[name] === "function") actions[name]();
   });
 });
