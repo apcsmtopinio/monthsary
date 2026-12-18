@@ -40,27 +40,9 @@
   <div class="morning" aria-hidden="true">
     <div class="sunglow"></div>
     <div class="rays"></div>
-    <svg class="hills" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
-      <defs>
-        <linearGradient id="hFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3ccb0"/><stop offset="1" stop-color="#b3bf9c"/></linearGradient>
-        <linearGradient id="hMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b98f"/><stop offset="1" stop-color="#8fa575"/></linearGradient>
-        <linearGradient id="hNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86a064"/><stop offset="1" stop-color="#63803f"/></linearGradient>
-        <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
-        <filter id="softer"><feGaussianBlur stdDeviation="1.4"/></filter>
-      </defs>
-      <path filter="url(#soft)" fill="url(#hFar)" d="M0 330 C180 270 330 310 540 280 S940 230 1160 290 S1370 300 1440 270 V600 H0Z"/>
-      <g filter="url(#soft)" fill="#97ab80" opacity=".85">
-        <ellipse cx="190" cy="282" rx="46" ry="34"/><ellipse cx="238" cy="290" rx="36" ry="26"/>
-        <ellipse cx="860" cy="262" rx="52" ry="38"/><ellipse cx="920" cy="272" rx="38" ry="28"/>
-        <ellipse cx="1210" cy="290" rx="44" ry="32"/>
-      </g>
-      <path filter="url(#softer)" fill="url(#hMid)" d="M0 400 C220 340 420 390 640 360 S1010 330 1230 380 S1400 390 1440 370 V600 H0Z"/>
-      <path fill="url(#hNear)" d="M0 470 C260 430 480 470 720 450 S1150 420 1440 460 V600 H0Z"/>
-    </svg>
     <div class="mist"></div>
     <div id="sparkles"></div>
-    <svg id="blades" class="blades" viewBox="0 0 1440 200" preserveAspectRatio="none"></svg>
-  </div>
+    </div>
 
   <!-- ============ SCENE 1: THE CARD ============ -->
   <main id="scene-card" class="scene active">
@@ -69,8 +51,6 @@
 
         <!-- Inside right page -->
         <section class="inside">
-          <svg class="inside-sprig" viewBox="0 0 120 170" aria-hidden="true"><use href="#sprig"/></svg>
-
           <div class="panel" id="panel-ask">
             <p class="script">You are invited to the picnic.</p>
             <p class="ask">Will you come?</p>
@@ -97,15 +77,12 @@
         <!-- Left page (cover + its back) -->
         <section class="leaf" id="leaf">
           <div class="face front" id="cover">
-            <svg class="cover-sprig left" viewBox="0 0 120 170" aria-hidden="true"><use href="#sprig"/></svg>
-            <svg class="cover-sprig right" viewBox="0 0 120 170" aria-hidden="true"><use href="#sprig"/></svg>
             <p class="cover-title">An Invitation</p>
             <div class="twine"></div>
-            <div class="seal"><span>❦</span></div>
+            <div class="seal"></div>
             <p class="cover-hint">break the seal to open</p>
           </div>
           <div class="face back">
-            <svg class="back-sprig" viewBox="0 0 120 170" aria-hidden="true"><use href="#sprig"/></svg>
             <p class="back-text">One soft morning,<br />with dew still on the grass,<br />a blanket was laid<br />just for you.</p>
           </div>
         </section>
@@ -139,25 +116,12 @@
       <div class="dapple" aria-hidden="true"></div>
       <div class="sunwash" aria-hidden="true"></div>
 
-      <!-- foreground flowers (soft focus) -->
-      <svg class="flower f-daisy" viewBox="-100 -100 200 200" aria-hidden="true">
-        <g><use href="#petalDaisy"/><use href="#petalDaisy" transform="rotate(28)"/><use href="#petalDaisy" transform="rotate(58)"/><use href="#petalDaisy" transform="rotate(88)"/><use href="#petalDaisy" transform="rotate(121)"/><use href="#petalDaisy" transform="rotate(150)"/><use href="#petalDaisy" transform="rotate(179)"/><use href="#petalDaisy" transform="rotate(210)"/><use href="#petalDaisy" transform="rotate(241)"/><use href="#petalDaisy" transform="rotate(270)"/><use href="#petalDaisy" transform="rotate(299)"/><use href="#petalDaisy" transform="rotate(331)"/></g>
-        <circle r="27" fill="url(#gCore)"/><circle r="27" fill="none" stroke="rgba(90,50,10,.35)" stroke-width="2"/>
-      </svg>
-      <svg class="flower f-aster" viewBox="-100 -100 200 200" aria-hidden="true">
-        <g><use href="#petalAster"/><use href="#petalAster" transform="rotate(26)"/><use href="#petalAster" transform="rotate(52)"/><use href="#petalAster" transform="rotate(79)"/><use href="#petalAster" transform="rotate(103)"/><use href="#petalAster" transform="rotate(130)"/><use href="#petalAster" transform="rotate(155)"/><use href="#petalAster" transform="rotate(181)"/><use href="#petalAster" transform="rotate(207)"/><use href="#petalAster" transform="rotate(233)"/><use href="#petalAster" transform="rotate(259)"/><use href="#petalAster" transform="rotate(284)"/><use href="#petalAster" transform="rotate(310)"/><use href="#petalAster" transform="rotate(335)"/></g>
-        <circle r="19" fill="url(#gCore)"/>
-      </svg>
-      <svg class="flower f-cream" viewBox="-100 -100 200 200" aria-hidden="true">
-        <g><use href="#petalCream"/><use href="#petalCream" transform="rotate(72)"/><use href="#petalCream" transform="rotate(144)"/><use href="#petalCream" transform="rotate(216)"/><use href="#petalCream" transform="rotate(288)"/></g>
-        <circle r="13" fill="#a9462f"/><circle r="5" fill="#e9c96a"/>
-      </svg>
-
       <!-- the blanket -->
       <div class="blanket stage" id="stage">
 
         <!-- CONTROLLER: aged retro gamepad -->
         <button class="hotspot item-controller" id="item-controller" data-item="controller" aria-label="Game controller">
+          <img class="photo" src="assets/controller.png" alt="" />
           <svg viewBox="0 0 340 240" aria-hidden="true">
             <defs>
               <linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe4ce"/><stop offset=".55" stop-color="#d2c8aa"/><stop offset="1" stop-color="#a99e80"/></linearGradient>
@@ -219,6 +183,7 @@
 
         <!-- LETTER: airmail envelope, wax seal -->
         <button class="hotspot item-letter" id="item-letter" data-item="letter" aria-label="Letter">
+          <img class="photo" src="assets/letter.png" alt="" />
           <svg viewBox="0 0 340 280" aria-hidden="true">
             <defs>
               <linearGradient id="lPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6ecd2"/><stop offset="1" stop-color="#e2d1a6"/></linearGradient>
@@ -294,6 +259,7 @@
 
         <!-- CAMERA: 35mm rangefinder -->
         <button class="hotspot item-camera" id="item-camera" data-item="camera" aria-label="Camera">
+          <img class="photo" src="assets/camera.png" alt="" />
           <svg viewBox="0 0 360 250" aria-hidden="true">
             <defs>
               <linearGradient id="kChrome" x1="0" y1="0" x2="0" y2="1">

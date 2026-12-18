@@ -38,32 +38,15 @@ const rand = (a, b) => a + Math.random() * (b - a);
   }
 })();
 
-/* ---------- Foreground grass blades (intro backdrop) ---------- */
-(function makeBlades() {
-  const svg = $("blades");
-  const NS = "http://www.w3.org/2000/svg";
-  const layers = [
-    { count: 140, min: 40,  max: 110, colors: ["#7a9a55", "#86a360", "#6f8f4c"], blur: 1.2 },
-    { count: 160, min: 60,  max: 150, colors: ["#5d7d3b", "#678a40", "#4f6f33"], blur: 0 },
-  ];
-  layers.forEach((L) => {
-    const g = document.createElementNS(NS, "g");
-    if (L.blur) g.setAttribute("style", `filter: blur(${L.blur}px)`);
-    for (let i = 0; i < L.count; i++) {
-      const x = (i / L.count) * 1460 - 10 + rand(-5, 5);
-      const h = rand(L.min, L.max);
-      const bend = rand(-18, 18);
-      const w = rand(4, 8);
-      const p = document.createElementNS(NS, "path");
-      p.setAttribute("d",
-        `M${x} 200 Q${x + bend * 0.2} ${200 - h * 0.6} ${x + bend} ${200 - h} ` +
-        `Q${x + w + bend * 0.3} ${200 - h * 0.5} ${x + w} 200 Z`);
-      p.setAttribute("fill", L.colors[Math.floor(rand(0, L.colors.length))]);
-      g.appendChild(p);
-    }
-    svg.appendChild(g);
-  });
-})();
+/* ---------- Real photo cut-outs (optional) ----------
+   Drop transparent PNGs named controller.png, letter.png and camera.png
+   into /assets/. When one loads, it replaces the placeholder drawing. */
+document.querySelectorAll(".hotspot .photo").forEach((img) => {
+  const ok = () => img.closest(".hotspot").classList.add("has-photo");
+  if (img.complete && img.naturalWidth > 0) ok();
+  img.addEventListener("load", ok);
+  img.addEventListener("error", () => img.remove());
+});
 
 /* =========================================================
    Music box
