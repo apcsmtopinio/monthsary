@@ -19,21 +19,26 @@ const actions = {
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-/* ---------- ambient sky (stars + fireflies) ---------- */
-(function buildSky() {
-  const sky = $("#sky");
-  for (let i = 0; i < 60; i++) {
+/* ---------- twinkling stars (gold + purple) ---------- */
+function makeStars(container, count) {
+  for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
-    s.className = "star";
+    s.className = "star" + (i % 3 === 0 ? " purple" : "");
     s.style.left = Math.random() * 100 + "%";
     s.style.top = Math.random() * 100 + "%";
     s.style.setProperty("--d", 2 + Math.random() * 4 + "s");
     s.style.animationDelay = -Math.random() * 4 + "s";
-    sky.appendChild(s);
+    container.appendChild(s);
   }
+}
+
+/* ---------- ambient sky (stars + glowing orbs) ---------- */
+(function buildSky() {
+  const sky = $("#sky");
+  makeStars(sky, 55);
   for (let i = 0; i < 14; i++) {
     const f = document.createElement("span");
-    f.className = "firefly";
+    f.className = "firefly" + (i % 2 ? " lilac" : "");
     f.style.left = Math.random() * 100 + "%";
     f.style.top = 30 + Math.random() * 70 + "%";
     f.style.setProperty("--x", (Math.random() - 0.5) * 160 + "px");
@@ -65,12 +70,13 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   $$("[data-flower]").forEach((el) => (el.innerHTML = flowers[el.dataset.flower]));
 })();
 
-/* ---------- music box ---------- */
+/* ---------- music box (hideable, like a phone music widget) ---------- */
 const audio = new Audio();
 audio.preload = "auto";
 let trackIndex = 0;
 const player = $("#player");
 const vinyl = $("#vinyl");
+const miniVinyl = $("#miniVinyl");
 const tonearm = $("#tonearm");
 const playBtn = $("#playBtn");
 const trackTitle = $("#trackTitle");
@@ -82,6 +88,7 @@ function loadTrack(i) {
 }
 function setPlaying(on) {
   vinyl.classList.toggle("playing", on);
+  miniVinyl.classList.toggle("playing", on);
   tonearm.classList.toggle("on", on);
   playBtn.textContent = on ? "⏸" : "▶";
 }
@@ -102,6 +109,15 @@ $("#nextBtn").addEventListener("click", () => { loadTrack(trackIndex + 1); play(
 $("#prevBtn").addEventListener("click", () => { loadTrack(trackIndex - 1); play(); });
 loadTrack(0);
 
+/* hide / show the player (music keeps playing while it is hidden) */
+let autoHideTimer = null;
+const isPhone = () => window.matchMedia("(max-width: 700px)").matches;
+function hidePlayer() { clearTimeout(autoHideTimer); player.classList.add("collapsed"); }
+function showPlayer() { clearTimeout(autoHideTimer); player.classList.remove("collapsed"); }
+$("#hideBtn").addEventListener("click", hidePlayer);
+$("#miniBtn").addEventListener("click", showPlayer);
+$("#playerCard").addEventListener("pointerdown", () => clearTimeout(autoHideTimer));
+
 /* ---------- open the card ---------- */
 const book = $("#book");
 const cover = $("#cover");
@@ -113,7 +129,11 @@ cover.addEventListener("click", () => {
   cover.classList.add("opened");
   book.classList.add("open");
   play(); // starts the first song (must run inside the click for autoplay rules)
-  setTimeout(() => player.classList.add("pop"), 900); // the vinyl pops out on the side
+  setTimeout(() => {
+    player.classList.add("pop"); // the vinyl pops out on the side
+    // on phones, tuck it away by itself after a few seconds so it doesn't cover the card
+    if (isPhone()) autoHideTimer = setTimeout(hidePlayer, 5000);
+  }, 900);
 });
 
 /* ---------- views: invite / lock / no ---------- */
@@ -140,6 +160,7 @@ $("#btnBack").addEventListener("click", () => showView("viewInvite"));
 const codeBox = $("#code");
 const digits = $$("input", codeBox);
 const errorEl = $("#codeError");
+let unlocking = false;
 
 digits.forEach((inp, i) => {
   inp.addEventListener("input", () => {
@@ -162,10 +183,13 @@ digits.forEach((inp, i) => {
 $("#btnUnlock").addEventListener("click", checkCode);
 
 function checkCode() {
+  if (unlocking) return;
   const value = digits.map((d) => d.value).join("");
   if (value.length < 4) { errorEl.textContent = "Kulang pa ang code…"; return; }
   if (value === SECRET_CODE) {
-    openPicnicBox();
+    unlocking = true;
+    digits.forEach((d) => d.blur());
+    openMagicDoor();
   } else {
     errorEl.textContent = "Hindi pa yan… try again 💭";
     codeBox.classList.remove("shake");
@@ -176,17 +200,21 @@ function checkCode() {
   }
 }
 
-/* ---------- picnic box opens → scene ---------- */
-function openPicnicBox() {
-  const overlay = $("#hamperOverlay");
+/* ---------- magical door → picnic scene ---------- */
+let doorSparksBuilt = false;
+function openMagicDoor() {
+  const overlay = $("#doorOverlay");
+  if (!doorSparksBuilt) { makeStars($("#doorSky"), 40); doorSparksBuilt = true; }
+
   overlay.classList.add("show");
-  setTimeout(() => overlay.classList.add("open"), 500);
+  setTimeout(() => overlay.classList.add("open"), 1000);   // keyhole flares, door swings open
+  setTimeout(() => overlay.classList.add("enter"), 3000);  // we walk into the light
   setTimeout(() => {
     $("#scene").classList.add("show");
     $("#intro").classList.add("gone");
     overlay.classList.add("out");
-  }, 3200);
-  setTimeout(() => overlay.classList.remove("show", "open", "out"), 4300);
+  }, 4500);
+  setTimeout(() => overlay.classList.remove("show", "open", "enter", "out"), 5600);
 }
 
 /* ---------- clickable picnic items ---------- */

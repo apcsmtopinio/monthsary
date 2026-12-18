@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff0b0" />
   <title>You are invited to the picnic</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,7 +59,7 @@
           <!-- view: lock -->
           <div class="view" id="viewLock">
             <p class="ornament">❦ ✦ ❦</p>
-            <h2 class="lock-title">The picnic box is locked</h2>
+            <h2 class="lock-title">The magic door is locked</h2>
             <div class="lock-icon" aria-hidden="true">🔒</div>
             <p class="clue">Clue: anniversary natin</p>
             <div class="code" id="code">
@@ -106,38 +107,53 @@
     </div>
   </main>
 
-  <!-- ========== MUSIC BOX / VINYL ========== -->
+  <!-- ========== MUSIC BOX / VINYL (hideable) ========== -->
   <aside class="player" id="player" aria-label="Music box">
-    <button class="vinyl-btn" id="vinylBtn" aria-label="Play or pause music">
-      <div class="vinyl" id="vinyl">
-        <div class="label"><span>♪</span></div>
-      </div>
-      <div class="tonearm" id="tonearm"></div>
+    <!-- tiny floating button shown when the player is hidden -->
+    <button class="mini" id="miniBtn" aria-label="Show music player">
+      <span class="mini-vinyl" id="miniVinyl"><i></i></span>
     </button>
-    <div class="player-info">
-      <p class="track" id="trackTitle">♪</p>
-      <div class="player-ctrl">
-        <button id="prevBtn" aria-label="Previous song">⏮</button>
-        <button id="playBtn" aria-label="Play or pause">⏸</button>
-        <button id="nextBtn" aria-label="Next song">⏭</button>
+
+    <div class="player-card" id="playerCard">
+      <button class="hide-btn" id="hideBtn" aria-label="Hide music player">—</button>
+      <button class="vinyl-btn" id="vinylBtn" aria-label="Play or pause music">
+        <div class="vinyl" id="vinyl">
+          <div class="label"><span>♪</span></div>
+        </div>
+        <div class="tonearm" id="tonearm"></div>
+      </button>
+      <div class="player-info">
+        <p class="track" id="trackTitle">♪</p>
+        <div class="player-ctrl">
+          <button id="prevBtn" aria-label="Previous song">⏮</button>
+          <button id="playBtn" aria-label="Play or pause">⏸</button>
+          <button id="nextBtn" aria-label="Next song">⏭</button>
+        </div>
       </div>
     </div>
   </aside>
 
-  <!-- ========== PICNIC BOX OPENING ========== -->
-  <div class="hamper-overlay" id="hamperOverlay" aria-hidden="true">
+  <!-- ========== MAGICAL DOOR ========== -->
+  <div class="door-overlay" id="doorOverlay" aria-hidden="true">
+    <div class="door-sky" id="doorSky"></div>
     <div class="rays"></div>
-    <div class="hamper" id="hamper">
-      <div class="lid"><div class="handle"></div></div>
-      <div class="body"><div class="strap"></div></div>
+    <div class="door-stage" id="doorStage">
+      <div class="door-frame"></div>
+      <div class="door-glow"></div>
+      <div class="door" id="door">
+        <span class="door-star">✦</span>
+        <span class="door-star s2">✧</span>
+        <div class="keyhole"></div>
+        <div class="knob"></div>
+      </div>
     </div>
-    <p class="hamper-text">Unlocked ✦</p>
+    <p class="door-text">Open sesame ✦</p>
+    <div class="door-flash"></div>
   </div>
 
   <!-- ========== PICNIC SCENE ========== -->
   <section class="scene" id="scene" aria-label="The picnic">
     <div class="stage" id="stage">
-      <div class="grass"></div>
       <div class="blanket"></div>
 
       <div class="flower f-daisy" data-flower="daisy"></div>
@@ -147,22 +163,32 @@
       <!-- Controller -->
       <button class="sticker s-controller" data-item="controller" aria-label="Controller">
         <svg viewBox="0 0 640 470" xmlns="http://www.w3.org/2000/svg">
-          <path id="ctrlShape" d="M170 70C215 38 265 62 320 62C375 62 425 38 470 70C545 80 590 205 600 305C610 395 555 440 505 398C462 360 442 322 400 322L240 322C198 322 178 360 135 398C85 440 30 395 40 305C50 205 95 80 170 70Z" fill="#f3e3c8" stroke="#f3e3c8" stroke-width="34" stroke-linejoin="round"/>
-          <path d="M170 70C215 38 265 62 320 62C375 62 425 38 470 70C545 80 590 205 600 305C610 395 555 440 505 398C462 360 442 322 400 322L240 322C198 322 178 360 135 398C85 440 30 395 40 305C50 205 95 80 170 70Z" fill="#ecd3ad"/>
-          <g mask="url(#halftoneMask)"><rect x="0" y="0" width="640" height="470" fill="url(#dots)" opacity=".55" /></g>
-          <!-- sticks -->
-          <g class="c-stick"><circle cx="215" cy="195" r="52" fill="#1d130d"/><circle cx="215" cy="195" r="30" fill="url(#dots)" opacity=".0"/></g>
-          <g class="c-stick"><circle cx="425" cy="195" r="52" fill="#1d130d"/></g>
-          <circle cx="320" cy="205" r="42" fill="#1d130d" class="c-center"/>
-          <!-- dpad + buttons -->
-          <g fill="#1d130d" class="c-btns">
-            <circle cx="150" cy="115" r="17"/><circle cx="118" cy="140" r="14"/><circle cx="182" cy="140" r="14"/>
-            <circle cx="490" cy="108" r="16"/><circle cx="522" cy="135" r="16"/><circle cx="458" cy="135" r="16"/><circle cx="490" cy="162" r="16"/>
+          <defs>
+            <clipPath id="ctrlClip">
+              <path d="M170 70C215 38 265 62 320 62C375 62 425 38 470 70C545 80 590 205 600 305C610 395 555 440 505 398C462 360 442 322 400 322L240 322C198 322 178 360 135 398C85 440 30 395 40 305C50 205 95 80 170 70Z"/>
+            </clipPath>
+          </defs>
+          <!-- cream sticker outline -->
+          <path d="M170 70C215 38 265 62 320 62C375 62 425 38 470 70C545 80 590 205 600 305C610 395 555 440 505 398C462 360 442 322 400 322L240 322C198 322 178 360 135 398C85 440 30 395 40 305C50 205 95 80 170 70Z" fill="#f3e3c8" stroke="#f3e3c8" stroke-width="34" stroke-linejoin="round"/>
+          <!-- everything inside is clipped to the controller body, so no line can stick out -->
+          <g clip-path="url(#ctrlClip)">
+            <rect x="0" y="0" width="640" height="470" fill="#ecd3ad"/>
+            <g mask="url(#halftoneMask)"><rect x="0" y="0" width="640" height="470" fill="url(#dots)" opacity=".5" /></g>
+            <!-- sticks -->
+            <circle cx="215" cy="195" r="52" fill="#1d130d" class="c-stick"/>
+            <circle cx="425" cy="195" r="52" fill="#1d130d" class="c-stick"/>
+            <circle cx="320" cy="205" r="42" fill="#1d130d" class="c-center"/>
+            <!-- buttons -->
+            <g fill="#1d130d" class="c-btns">
+              <circle cx="150" cy="115" r="17"/><circle cx="118" cy="140" r="14"/><circle cx="182" cy="140" r="14"/>
+              <circle cx="490" cy="108" r="16"/><circle cx="522" cy="135" r="16"/><circle cx="458" cy="135" r="16"/><circle cx="490" cy="162" r="16"/>
+            </g>
+            <!-- short grip lines, kept well inside the body -->
+            <g fill="none" stroke="#1d130d" stroke-width="15" stroke-linecap="round" opacity=".85">
+              <path d="M106 292C98 318 100 342 110 358"/>
+              <path d="M534 292C542 318 540 342 530 358"/>
+            </g>
           </g>
-          <!-- grips shading -->
-          <path d="M118 300C95 340 90 380 110 385" fill="none" stroke="#1d130d" stroke-width="22" stroke-linecap="round" opacity=".85"/>
-          <path d="M522 300C545 340 550 380 530 385" fill="none" stroke="#1d130d" stroke-width="22" stroke-linecap="round" opacity=".85"/>
-          <path d="M255 290C300 270 340 310 385 285" fill="none" stroke="#1d130d" stroke-width="16" stroke-linecap="round" opacity=".7"/>
           <!-- orange doodles -->
           <g fill="none" stroke="#e0762f" stroke-width="7" stroke-linecap="round">
             <path d="M175 52c12-14 28-14 36 0s26 12 34-2"/>
@@ -179,14 +205,12 @@
       <!-- Letter -->
       <button class="sticker s-letter" data-item="letter" aria-label="Letter">
         <svg viewBox="0 0 700 600" xmlns="http://www.w3.org/2000/svg">
-          <!-- leaf sprigs -->
           <g class="l-leaf">
             <path d="M60 130C90 60 150 30 190 20C180 80 140 130 60 130Z" fill="#dfe6c8" stroke="#f3e3c8" stroke-width="22" stroke-linejoin="round" paint-order="stroke"/>
             <path d="M60 130C90 60 150 30 190 20C180 80 140 130 60 130Z" fill="url(#dotsGreen)"/>
             <path d="M650 360C620 300 590 270 560 255C560 310 590 350 650 360Z" fill="#dfe6c8" stroke="#f3e3c8" stroke-width="22" stroke-linejoin="round" paint-order="stroke"/>
             <path d="M650 360C620 300 590 270 560 255C560 310 590 350 650 360Z" fill="url(#dotsGreen)"/>
           </g>
-          <!-- paper -->
           <g class="l-paper">
             <rect x="330" y="30" width="300" height="400" rx="26" fill="#f3e3c8" stroke="#f3e3c8" stroke-width="34" stroke-linejoin="round"/>
             <rect x="330" y="30" width="300" height="400" rx="26" fill="#f6ead2"/>
@@ -195,16 +219,13 @@
               <path d="M370 85c30-14 50 8 80-6s50 6 90-4"/><path d="M370 125h200"/><path d="M370 165h230"/><path d="M370 205h180"/><path d="M370 245h210"/>
             </g>
           </g>
-          <!-- envelope -->
           <g class="l-env">
             <path d="M40 220L330 150L470 300L420 520L70 520Z" fill="#f3e3c8" stroke="#f3e3c8" stroke-width="34" stroke-linejoin="round"/>
             <rect x="60" y="230" width="380" height="290" rx="10" fill="#efdcb8"/>
             <g mask="url(#halftoneMask)"><rect x="60" y="230" width="380" height="290" fill="url(#dotsSepia)" opacity=".5"/></g>
             <path class="l-flap" d="M60 235L250 400L440 235Z" fill="#e6cfa4" stroke="#b08a58" stroke-width="3"/>
             <path d="M60 520L220 380M440 520L280 380" stroke="#b08a58" stroke-width="3" fill="none"/>
-            <!-- wax seal -->
             <circle cx="250" cy="395" r="48" fill="#7b3a22"/><circle cx="250" cy="395" r="34" fill="none" stroke="#a5583a" stroke-width="4"/>
-            <!-- sprig -->
             <g stroke="#9c3b2c" stroke-width="3" fill="none" stroke-linecap="round">
               <path d="M215 330l-8-40M230 325l2-45M246 330l16-42"/>
             </g>
@@ -221,7 +242,6 @@
           <rect x="60" y="100" width="580" height="340" rx="40" fill="#5a5750"/>
           <g mask="url(#halftoneMask)"><rect x="60" y="100" width="580" height="340" fill="url(#dots)" opacity=".85"/></g>
           <rect x="60" y="100" width="580" height="90" rx="40" fill="#ece5cf" opacity=".28"/>
-          <!-- lens -->
           <g class="cam-lens">
             <circle cx="430" cy="290" r="140" fill="#2d2a25"/>
             <circle cx="430" cy="290" r="108" fill="#4c4a43"/>
@@ -230,7 +250,6 @@
             <path d="M300 245C330 150 440 135 510 170" fill="none" stroke="#efb135" stroke-width="12" stroke-linecap="round"/>
             <path d="M340 380C400 440 500 430 540 365" fill="none" stroke="#efb135" stroke-width="12" stroke-linecap="round"/>
           </g>
-          <!-- orange accents -->
           <rect x="160" y="62" width="64" height="40" rx="6" fill="#efb135" transform="rotate(-8 190 82)"/>
           <rect x="460" y="395" width="74" height="54" rx="6" fill="#efb135" class="cam-flash" transform="rotate(-6 497 422)"/>
           <path d="M90 130V400" stroke="#efb135" stroke-width="9" stroke-linecap="round"/>
