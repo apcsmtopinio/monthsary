@@ -22,31 +22,24 @@ const ACTIONS = {
    Helpers
    ========================================================= */
 const $ = (id) => document.getElementById(id);
-const rand = (a, b) => a + Math.random() * (b - a);
 
-/* ---------- Morning ambience: dust motes in the sunlight ---------- */
-(function makeMotes() {
+/* ---------- Magical background ---------- */
+(function makeSparkles() {
   const box = $("sparkles");
-  for (let i = 0; i < 40; i++) {
-    const m = document.createElement("div");
-    m.className = "mote";
-    const size = rand(3, 9);
-    m.style.cssText =
-      `left:${rand(0, 100)}%;top:${rand(20, 100)}%;width:${size}px;height:${size}px;` +
-      `--d:${rand(12, 24)}s;--delay:${rand(0, 8)}s`;
-    box.appendChild(m);
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement("div");
+    s.className = "spark";
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${size}px;height:${size}px;--d:${3 + Math.random() * 4}s;--delay:${Math.random() * 5}s`;
+    box.appendChild(s);
+  }
+  for (let i = 0; i < 14; i++) {
+    const f = document.createElement("div");
+    f.className = "spark firefly";
+    f.style.cssText = `left:${Math.random() * 100}%;top:${40 + Math.random() * 60}%;width:6px;height:6px;--d:${10 + Math.random() * 10}s;--delay:${Math.random() * 6}s`;
+    box.appendChild(f);
   }
 })();
-
-/* ---------- Real photo cut-outs (optional) ----------
-   Drop transparent PNGs named controller.png, letter.png and camera.png
-   into /assets/. When one loads, it replaces the placeholder drawing. */
-document.querySelectorAll(".hotspot .photo").forEach((img) => {
-  const ok = () => img.closest(".hotspot").classList.add("has-photo");
-  if (img.complete && img.naturalWidth > 0) ok();
-  img.addEventListener("load", ok);
-  img.addEventListener("error", () => img.remove());
-});
 
 /* =========================================================
    Music box
@@ -74,10 +67,7 @@ function play() {
   player.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
 }
 function pause() { player.pause(); setPlaying(false); }
-function toggle() {
-  if (!SONGS.length) { setPlaying(!musicbox.classList.contains("playing")); return; }
-  player.paused ? play() : pause();
-}
+function toggle() { player.paused ? play() : pause(); }
 
 function next() { loadSong(songIndex + 1); play(); }
 function prev() { loadSong(songIndex - 1); play(); }
@@ -96,7 +86,7 @@ function revealMusicBox() {
   loadSong(0);
   // Opening the card is a user click, so browsers allow autoplay here.
   play();
-  // If there are no songs yet, still let the vinyl spin.
+  // If there are no songs yet, still let the vinyl spin for the vibe.
   if (!SONGS.length) setPlaying(true);
 }
 
@@ -110,7 +100,7 @@ function openCard() {
   if (opened) return;
   opened = true;
   card.classList.add("open");
-  setTimeout(revealMusicBox, 800);
+  setTimeout(revealMusicBox, 700);
 }
 $("leaf").addEventListener("click", openCard);
 
@@ -133,8 +123,9 @@ $("btn-retry").addEventListener("click", () => noModal.classList.add("hidden"));
    Lock code
    ========================================================= */
 const digits = [0, 0, 0, 0];
+const wheelEls = document.querySelectorAll(".wheel");
 
-document.querySelectorAll(".wheel").forEach((w) => {
+wheelEls.forEach((w) => {
   const i = Number(w.dataset.i);
   const span = w.querySelector("span");
   const set = (d) => { digits[i] = (d + 10) % 10; span.textContent = digits[i]; };
@@ -148,7 +139,7 @@ const lockMsg = $("lock-msg");
 $("btn-unlock").addEventListener("click", () => {
   if (digits.join("") === SECRET_CODE) {
     wheelsBox.classList.add("good");
-    lockMsg.textContent = "Click. The box opens…";
+    lockMsg.textContent = "Click! The box opens…";
     setTimeout(showPicnic, 1100);
   } else {
     wheelsBox.classList.remove("shake");
@@ -162,36 +153,33 @@ $("btn-unlock").addEventListener("click", () => {
    Picnic scene
    ========================================================= */
 function showPicnic() {
-  document.body.classList.add("picnic-mode");
   $("scene-card").classList.remove("active");
   setTimeout(() => {
     $("scene-picnic").classList.add("active");
-    setTimeout(() => $("stage").classList.add("ready"), 1500);
-  }, 800);
+    setTimeout(() => $("stage").classList.add("ready"), 1300);
+  }, 700);
 }
 
-// Petals scatter when an item is tapped
-function petalBurst(el) {
+function sparkleBurst(el) {
   const stage = $("stage");
   const s = stage.getBoundingClientRect();
   const r = el.getBoundingClientRect();
   const cx = r.left - s.left + r.width / 2;
   const cy = r.top - s.top + r.height / 2;
-  const colors = ["#e8b8b0", "#f3e6c8", "#e7c76a", "#c98e84", "#fff8e6"];
-  for (let i = 0; i < 14; i++) {
-    const p = document.createElement("span");
-    p.className = "petal";
-    const angle = (Math.PI * 2 * i) / 14 + rand(-0.2, 0.2);
-    const dist = rand(70, 140);
-    p.style.left = cx + "px";
-    p.style.top = cy + "px";
-    p.style.setProperty("--x", Math.cos(angle) * dist + "px");
-    p.style.setProperty("--y", Math.sin(angle) * dist + 30 + "px"); // petals drift down
-    p.style.setProperty("--s", rand(9, 15) + "px");
-    p.style.setProperty("--rot", rand(-300, 300) + "deg");
-    p.style.setProperty("--c", colors[i % colors.length]);
-    stage.appendChild(p);
-    setTimeout(() => p.remove(), 1150);
+  const icons = ["✦", "✧", "✿", "❀", "♡"];
+  for (let i = 0; i < 12; i++) {
+    const b = document.createElement("span");
+    b.className = "burst";
+    b.textContent = icons[i % icons.length];
+    const angle = (Math.PI * 2 * i) / 12;
+    const dist = 70 + Math.random() * 60;
+    b.style.left = cx + "px";
+    b.style.top = cy + "px";
+    b.style.setProperty("--x", Math.cos(angle) * dist + "px");
+    b.style.setProperty("--y", Math.sin(angle) * dist + "px");
+    b.style.color = i % 2 ? "#f6d58a" : "#f3b8c9";
+    stage.appendChild(b);
+    setTimeout(() => b.remove(), 950);
   }
 }
 
@@ -200,7 +188,7 @@ document.querySelectorAll(".hotspot").forEach((el) => {
     el.classList.remove("clicked");
     void el.offsetWidth;
     el.classList.add("clicked");
-    petalBurst(el);
+    sparkleBurst(el);
     const fn = ACTIONS[el.dataset.item];
     if (fn) setTimeout(fn, 500);
   });
