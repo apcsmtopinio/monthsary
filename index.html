@@ -2,19 +2,64 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>You are invited to the picnic</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pinyon+Script&family=Special+Elite&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Enchanted background -->
-  <div class="sky" aria-hidden="true">
-    <div class="moon"></div>
+  <!-- shared SVG defs: sprig, petals, halftone-free realistic gradients -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="sprig" viewBox="0 0 120 170">
+        <path d="M60 165 C57 120 63 75 60 34" stroke="#76865a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <g fill="#93a073" opacity=".9">
+          <ellipse cx="44" cy="120" rx="16" ry="6" transform="rotate(-38 44 120)"/>
+          <ellipse cx="77" cy="104" rx="16" ry="6" transform="rotate(34 77 104)"/>
+          <ellipse cx="44" cy="82" rx="14" ry="5.5" transform="rotate(-36 44 82)"/>
+          <ellipse cx="76" cy="64" rx="14" ry="5.5" transform="rotate(32 76 64)"/>
+        </g>
+        <g fill="#c9948a"><circle cx="60" cy="26" r="9"/><circle cx="45" cy="40" r="7"/><circle cx="75" cy="42" r="7"/><circle cx="52" cy="14" r="5"/><circle cx="69" cy="15" r="5"/></g>
+        <g fill="#ecd08a"><circle cx="60" cy="26" r="3"/><circle cx="45" cy="40" r="2.4"/><circle cx="75" cy="42" r="2.4"/></g>
+      </symbol>
+
+      <linearGradient id="gDaisy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#e9e0c8"/></linearGradient>
+      <linearGradient id="gAster" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c0e6"/><stop offset="1" stop-color="#8f8cc2"/></linearGradient>
+      <linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7a8"/><stop offset="1" stop-color="#dcc070"/></linearGradient>
+      <radialGradient id="gCore" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f0c85a"/><stop offset="1" stop-color="#b9821c"/></radialGradient>
+      <ellipse id="petalDaisy" cx="0" cy="-58" rx="13" ry="38" fill="url(#gDaisy)" stroke="rgba(90,70,40,.18)" stroke-width="1.2"/>
+      <ellipse id="petalAster" cx="0" cy="-56" rx="8" ry="38" fill="url(#gAster)" stroke="rgba(70,60,120,.2)" stroke-width="1"/>
+      <ellipse id="petalCream" cx="0" cy="-46" rx="30" ry="46" fill="url(#gCream)" stroke="rgba(120,90,30,.25)" stroke-width="1.5"/>
+    </defs>
+  </svg>
+
+  <!-- Morning backdrop -->
+  <div class="morning" aria-hidden="true">
+    <div class="sunglow"></div>
+    <div class="rays"></div>
+    <svg class="hills" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="hFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3ccb0"/><stop offset="1" stop-color="#b3bf9c"/></linearGradient>
+        <linearGradient id="hMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b98f"/><stop offset="1" stop-color="#8fa575"/></linearGradient>
+        <linearGradient id="hNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86a064"/><stop offset="1" stop-color="#63803f"/></linearGradient>
+        <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="softer"><feGaussianBlur stdDeviation="1.4"/></filter>
+      </defs>
+      <path filter="url(#soft)" fill="url(#hFar)" d="M0 330 C180 270 330 310 540 280 S940 230 1160 290 S1370 300 1440 270 V600 H0Z"/>
+      <g filter="url(#soft)" fill="#97ab80" opacity=".85">
+        <ellipse cx="190" cy="282" rx="46" ry="34"/><ellipse cx="238" cy="290" rx="36" ry="26"/>
+        <ellipse cx="860" cy="262" rx="52" ry="38"/><ellipse cx="920" cy="272" rx="38" ry="28"/>
+        <ellipse cx="1210" cy="290" rx="44" ry="32"/>
+      </g>
+      <path filter="url(#softer)" fill="url(#hMid)" d="M0 400 C220 340 420 390 640 360 S1010 330 1230 380 S1400 390 1440 370 V600 H0Z"/>
+      <path fill="url(#hNear)" d="M0 470 C260 430 480 470 720 450 S1150 420 1440 460 V600 H0Z"/>
+    </svg>
+    <div class="mist"></div>
     <div id="sparkles"></div>
+    <svg id="blades" class="blades" viewBox="0 0 1440 200" preserveAspectRatio="none"></svg>
   </div>
 
   <!-- ============ SCENE 1: THE CARD ============ -->
@@ -24,6 +69,8 @@
 
         <!-- Inside right page -->
         <section class="inside">
+          <svg class="inside-sprig" viewBox="0 0 120 170" aria-hidden="true"><use href="#sprig"/></svg>
+
           <div class="panel" id="panel-ask">
             <p class="script">You are invited to the picnic.</p>
             <p class="ask">Will you come?</p>
@@ -41,24 +88,25 @@
               <div class="wheel" data-i="2"><button class="up" aria-label="up">▲</button><span>0</span><button class="down" aria-label="down">▼</button></div>
               <div class="wheel" data-i="3"><button class="up" aria-label="up">▲</button><span>0</span><button class="down" aria-label="down">▼</button></div>
             </div>
-            <p class="clue">clue: anniversary natin</p>
+            <p class="tag"><span>clue: anniversary natin</span></p>
             <button class="btn open" id="btn-unlock">Open the box</button>
             <p class="lock-msg" id="lock-msg" aria-live="polite"></p>
           </div>
         </section>
 
-        <!-- Left page (back of the cover) -->
+        <!-- Left page (cover + its back) -->
         <section class="leaf" id="leaf">
           <div class="face front" id="cover">
-            <div class="cover-art">
-              <div class="seal">✦</div>
-              <p class="cover-title">An Invitation</p>
-              <p class="cover-hint">tap to open</p>
-            </div>
+            <svg class="cover-sprig left" viewBox="0 0 120 170" aria-hidden="true"><use href="#sprig"/></svg>
+            <svg class="cover-sprig right" viewBox="0 0 120 170" aria-hidden="true"><use href="#sprig"/></svg>
+            <p class="cover-title">An Invitation</p>
+            <div class="twine"></div>
+            <div class="seal"><span>❦</span></div>
+            <p class="cover-hint">break the seal to open</p>
           </div>
           <div class="face back">
-            <div class="vines" aria-hidden="true">❦</div>
-            <p class="back-text">Once upon a time,<br />under a quiet sky,<br />a blanket was laid<br />just for you.</p>
+            <svg class="back-sprig" viewBox="0 0 120 170" aria-hidden="true"><use href="#sprig"/></svg>
+            <p class="back-text">One soft morning,<br />with dew still on the grass,<br />a blanket was laid<br />just for you.</p>
           </div>
         </section>
 
@@ -66,159 +114,237 @@
     </div>
   </main>
 
-  <!-- ============ SAD / ANGRY RESPONSE ============ -->
+  <!-- ============ NO: polaroid ============ -->
   <div id="no-modal" class="modal hidden">
     <div class="modal-box">
-      <img id="angry-gif" src="assets/angry.gif" alt="Angry reaction" />
-      <div id="angry-fallback" class="angry-fallback hidden">😠</div>
-      <p>Hmp. Try again?</p>
+      <div class="polaroid">
+        <div class="shot">
+          <img id="angry-gif" src="assets/angry.gif" alt="Angry reaction" />
+          <svg id="angry-fallback" class="angry-fallback hidden" viewBox="0 0 100 100" aria-label="Angry face">
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#4a3626" stroke-width="3"/>
+            <path d="M28 36 L44 44 M72 36 L56 44" stroke="#4a3626" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="37" cy="52" r="3.5" fill="#4a3626"/><circle cx="63" cy="52" r="3.5" fill="#4a3626"/>
+            <path d="M34 72 Q50 60 66 72" fill="none" stroke="#4a3626" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="caption">hmp.</p>
+      </div>
       <button class="btn yes" id="btn-retry">Let me think again</button>
     </div>
   </div>
 
   <!-- ============ SCENE 2: THE PICNIC ============ -->
-  <!-- shared SVG defs (halftone dot patterns + flower petals) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <pattern id="dotsL" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="1.1" fill="#2b2220"/></pattern>
-      <pattern id="dotsM" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="1.9" fill="#2b2220"/></pattern>
-      <pattern id="dotsD" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="3" fill="#241c1c"/></pattern>
-      <pattern id="dotsS" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3" cy="3" r="1.4" fill="#8a6a3c"/></pattern>
-      <pattern id="dotsG" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3" cy="3" r="1.6" fill="#6f8a45"/></pattern>
-      <polygon id="star" points="22,0 8.3,3.4 15.6,15.6 3.4,8.3 0,22 -3.4,8.3 -15.6,15.6 -8.3,3.4 -22,0 -8.3,-3.4 -15.6,-15.6 -3.4,-8.3 0,-22 3.4,-8.3 15.6,-15.6 8.3,-3.4"/>
-      <ellipse id="petalDaisy" cx="0" cy="-58" rx="14" ry="38" fill="#fff" stroke="#dcdcdc" stroke-width="1.5"/>
-      <ellipse id="petalAster" cx="0" cy="-56" rx="9" ry="38" fill="#9aa6f2" stroke="#7d89dd" stroke-width="1.5"/>
-      <ellipse id="petalHibiscus" cx="0" cy="-46" rx="34" ry="48" fill="#f8e68f" stroke="#e3cd6a" stroke-width="2"/>
-    </defs>
-  </svg>
-
   <main id="scene-picnic" class="scene">
     <div class="grass">
+      <div class="dapple" aria-hidden="true"></div>
+      <div class="sunwash" aria-hidden="true"></div>
 
-      <!-- flowers -->
+      <!-- foreground flowers (soft focus) -->
       <svg class="flower f-daisy" viewBox="-100 -100 200 200" aria-hidden="true">
-        <g><use href="#petalDaisy"/><use href="#petalDaisy" transform="rotate(30)"/><use href="#petalDaisy" transform="rotate(60)"/><use href="#petalDaisy" transform="rotate(90)"/><use href="#petalDaisy" transform="rotate(120)"/><use href="#petalDaisy" transform="rotate(150)"/><use href="#petalDaisy" transform="rotate(180)"/><use href="#petalDaisy" transform="rotate(210)"/><use href="#petalDaisy" transform="rotate(240)"/><use href="#petalDaisy" transform="rotate(270)"/><use href="#petalDaisy" transform="rotate(300)"/><use href="#petalDaisy" transform="rotate(330)"/></g>
-        <circle r="28" fill="#f5c21b"/><circle r="28" fill="url(#dotsS)" opacity=".5"/>
+        <g><use href="#petalDaisy"/><use href="#petalDaisy" transform="rotate(28)"/><use href="#petalDaisy" transform="rotate(58)"/><use href="#petalDaisy" transform="rotate(88)"/><use href="#petalDaisy" transform="rotate(121)"/><use href="#petalDaisy" transform="rotate(150)"/><use href="#petalDaisy" transform="rotate(179)"/><use href="#petalDaisy" transform="rotate(210)"/><use href="#petalDaisy" transform="rotate(241)"/><use href="#petalDaisy" transform="rotate(270)"/><use href="#petalDaisy" transform="rotate(299)"/><use href="#petalDaisy" transform="rotate(331)"/></g>
+        <circle r="27" fill="url(#gCore)"/><circle r="27" fill="none" stroke="rgba(90,50,10,.35)" stroke-width="2"/>
       </svg>
       <svg class="flower f-aster" viewBox="-100 -100 200 200" aria-hidden="true">
-        <g><use href="#petalAster"/><use href="#petalAster" transform="rotate(30)"/><use href="#petalAster" transform="rotate(60)"/><use href="#petalAster" transform="rotate(90)"/><use href="#petalAster" transform="rotate(120)"/><use href="#petalAster" transform="rotate(150)"/><use href="#petalAster" transform="rotate(180)"/><use href="#petalAster" transform="rotate(210)"/><use href="#petalAster" transform="rotate(240)"/><use href="#petalAster" transform="rotate(270)"/><use href="#petalAster" transform="rotate(300)"/><use href="#petalAster" transform="rotate(330)"/></g>
-        <circle r="20" fill="#f7d23b"/>
+        <g><use href="#petalAster"/><use href="#petalAster" transform="rotate(26)"/><use href="#petalAster" transform="rotate(52)"/><use href="#petalAster" transform="rotate(79)"/><use href="#petalAster" transform="rotate(103)"/><use href="#petalAster" transform="rotate(130)"/><use href="#petalAster" transform="rotate(155)"/><use href="#petalAster" transform="rotate(181)"/><use href="#petalAster" transform="rotate(207)"/><use href="#petalAster" transform="rotate(233)"/><use href="#petalAster" transform="rotate(259)"/><use href="#petalAster" transform="rotate(284)"/><use href="#petalAster" transform="rotate(310)"/><use href="#petalAster" transform="rotate(335)"/></g>
+        <circle r="19" fill="url(#gCore)"/>
       </svg>
-      <svg class="flower f-hibiscus" viewBox="-100 -100 200 200" aria-hidden="true">
-        <g><use href="#petalHibiscus"/><use href="#petalHibiscus" transform="rotate(72)"/><use href="#petalHibiscus" transform="rotate(144)"/><use href="#petalHibiscus" transform="rotate(216)"/><use href="#petalHibiscus" transform="rotate(288)"/></g>
-        <circle r="15" fill="#b3202f"/><circle r="6" fill="#f2c94c"/>
-        <path d="M0 0 L0 -34" stroke="#d9a62b" stroke-width="3"/><circle cy="-36" r="5" fill="#f2c94c"/>
+      <svg class="flower f-cream" viewBox="-100 -100 200 200" aria-hidden="true">
+        <g><use href="#petalCream"/><use href="#petalCream" transform="rotate(72)"/><use href="#petalCream" transform="rotate(144)"/><use href="#petalCream" transform="rotate(216)"/><use href="#petalCream" transform="rotate(288)"/></g>
+        <circle r="13" fill="#a9462f"/><circle r="5" fill="#e9c96a"/>
       </svg>
 
       <!-- the blanket -->
       <div class="blanket stage" id="stage">
 
-        <!-- CONTROLLER -->
+        <!-- CONTROLLER: aged retro gamepad -->
         <button class="hotspot item-controller" id="item-controller" data-item="controller" aria-label="Game controller">
-          <svg viewBox="-12 -12 344 244" aria-hidden="true">
+          <svg viewBox="0 0 340 240" aria-hidden="true">
             <defs>
-              <path id="ctrlBody" d="M70 40 C100 22 220 22 250 40 C285 60 310 150 292 190 C280 214 248 210 232 182 C220 160 205 150 160 150 C115 150 100 160 88 182 C72 210 40 214 28 190 C10 150 35 60 70 40 Z"/>
-              <clipPath id="ctrlClip"><use href="#ctrlBody"/></clipPath>
+              <linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe4ce"/><stop offset=".55" stop-color="#d2c8aa"/><stop offset="1" stop-color="#a99e80"/></linearGradient>
+              <linearGradient id="cGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="cShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#4a3418" stop-opacity="0"/><stop offset="1" stop-color="#4a3418" stop-opacity=".32"/></linearGradient>
+              <radialGradient id="cStick" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#6a655c"/><stop offset=".6" stop-color="#2d2a26"/><stop offset="1" stop-color="#171513"/></radialGradient>
+              <radialGradient id="cRust" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0806c"/><stop offset="1" stop-color="#8d3326"/></radialGradient>
+              <radialGradient id="cSage" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#bcc89a"/><stop offset="1" stop-color="#5d6c42"/></radialGradient>
+              <radialGradient id="cButter" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f6e09a"/><stop offset="1" stop-color="#b38d2b"/></radialGradient>
+              <radialGradient id="cBlue" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a9c2c8"/><stop offset="1" stop-color="#4b6a72"/></radialGradient>
+              <linearGradient id="cPad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a554c"/><stop offset="1" stop-color="#25221f"/></linearGradient>
+              <path id="cShape" d="M70 40 C100 22 220 22 250 40 C285 60 310 150 292 190 C280 214 248 210 232 182 C220 160 205 150 160 150 C115 150 100 160 88 182 C72 210 40 214 28 190 C10 150 35 60 70 40 Z"/>
+              <clipPath id="cClip"><use href="#cShape"/></clipPath>
+              <filter id="cBlur"><feGaussianBlur stdDeviation="4"/></filter>
             </defs>
-            <use href="#ctrlBody" fill="#f6e4cc" stroke="#f6e4cc" stroke-width="26" stroke-linejoin="round"/>
-            <use href="#ctrlBody" fill="#f1dcc0"/>
-            <g clip-path="url(#ctrlClip)">
-              <rect width="320" height="220" fill="url(#dotsL)"/>
-              <ellipse cx="52" cy="172" rx="26" ry="40" fill="url(#dotsD)"/>
-              <ellipse cx="268" cy="172" rx="26" ry="40" fill="url(#dotsD)"/>
-              <ellipse cx="160" cy="150" rx="70" ry="18" fill="url(#dotsM)"/>
+            <g transform="translate(10 8)">
+              <use href="#cShape" fill="rgba(0,0,0,.35)" transform="translate(0 7)" filter="url(#cBlur)"/>
+              <use href="#cShape" fill="url(#cBody)" stroke="#857a5e" stroke-width="2"/>
+              <g clip-path="url(#cClip)">
+                <rect x="0" y="20" width="320" height="90" fill="url(#cGloss)"/>
+                <rect x="0" y="100" width="320" height="120" fill="url(#cShade)"/>
+                <ellipse cx="52" cy="176" rx="30" ry="44" fill="rgba(70,50,20,.12)"/>
+                <ellipse cx="268" cy="176" rx="30" ry="44" fill="rgba(70,50,20,.12)"/>
+                <path d="M60 52 C110 34 210 34 260 52" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+                <path d="M20 120 l14 -6 M286 130 l10 -8 M120 44 l16 -2" stroke="rgba(120,100,60,.45)" stroke-width="1.2"/>
+              </g>
+              <path d="M160 36 L160 22" stroke="#3b3732" stroke-width="6" stroke-linecap="round"/>
+
+              <!-- d-pad -->
+              <path transform="translate(0 2)" d="M82 66 h26 v18 h18 v26 h-18 v18 h-26 v-18 h-18 v-26 h18 z" fill="rgba(0,0,0,.35)"/>
+              <path d="M82 66 h26 v18 h18 v26 h-18 v18 h-26 v-18 h-18 v-26 h18 z" fill="url(#cPad)" stroke="#1d1a17" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M85 69 h20 M67 87 h15" stroke="rgba(255,255,255,.22)" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="95" cy="97" r="7" fill="#1d1a17" opacity=".55"/>
+
+              <!-- face buttons -->
+              <g>
+                <circle cx="232" cy="64" r="16" fill="rgba(0,0,0,.28)"/><circle cx="232" cy="63" r="13" fill="url(#cSage)"/><ellipse cx="228" cy="58" rx="5" ry="3" fill="#fff" opacity=".45"/>
+                <circle cx="256" cy="92" r="16" fill="rgba(0,0,0,.28)"/><circle cx="256" cy="91" r="13" fill="url(#cRust)"/><ellipse cx="252" cy="86" rx="5" ry="3" fill="#fff" opacity=".4"/>
+                <circle cx="232" cy="120" r="16" fill="rgba(0,0,0,.28)"/><circle cx="232" cy="119" r="13" fill="url(#cBlue)"/><ellipse cx="228" cy="114" rx="5" ry="3" fill="#fff" opacity=".4"/>
+                <circle cx="208" cy="92" r="16" fill="rgba(0,0,0,.28)"/><circle cx="208" cy="91" r="13" fill="url(#cButter)"/><ellipse cx="204" cy="86" rx="5" ry="3" fill="#fff" opacity=".5"/>
+              </g>
+
+              <!-- sticks -->
+              <g>
+                <circle cx="132" cy="128" r="24" fill="#2b2824" stroke="#a89c7c" stroke-width="2"/>
+                <circle cx="132" cy="126" r="18" fill="url(#cStick)"/><circle cx="132" cy="126" r="10" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+                <ellipse cx="126" cy="119" rx="6" ry="3.5" fill="#fff" opacity=".28"/>
+                <circle cx="188" cy="128" r="24" fill="#2b2824" stroke="#a89c7c" stroke-width="2"/>
+                <circle cx="188" cy="126" r="18" fill="url(#cStick)"/><circle cx="188" cy="126" r="10" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+                <ellipse cx="182" cy="119" rx="6" ry="3.5" fill="#fff" opacity=".28"/>
+              </g>
+
+              <!-- start / select -->
+              <rect x="141" y="86" width="16" height="6" rx="3" fill="#6c6558"/><rect x="163" y="86" width="16" height="6" rx="3" fill="#6c6558"/>
+              <circle cx="160" cy="66" r="9" fill="#c4b896" stroke="#8a7e63" stroke-width="1.5"/><circle cx="160" cy="66" r="3.5" fill="#a64b3a"/>
             </g>
-            <!-- d-pad -->
-            <path d="M82 66 h26 v18 h18 v26 h-18 v18 h-26 v-18 h-18 v-26 h18 z" fill="#f6e4cc" opacity=".85"/>
-            <path d="M82 66 h26 v18 h18 v26 h-18 v18 h-26 v-18 h-18 v-26 h18 z" fill="url(#dotsD)"/>
-            <!-- buttons -->
-            <g fill="#f6e4cc"><circle cx="232" cy="64" r="15"/><circle cx="256" cy="92" r="15"/><circle cx="232" cy="120" r="15"/><circle cx="208" cy="92" r="15"/></g>
-            <g fill="url(#dotsD)"><circle cx="232" cy="64" r="13"/><circle cx="256" cy="92" r="13"/><circle cx="232" cy="120" r="13"/><circle cx="208" cy="92" r="13"/></g>
-            <!-- sticks -->
-            <circle cx="132" cy="128" r="22" fill="#f6e4cc"/><circle cx="132" cy="128" r="19" fill="url(#dotsD)"/>
-            <circle cx="188" cy="128" r="22" fill="#f6e4cc"/><circle cx="188" cy="128" r="19" fill="url(#dotsD)"/>
-            <!-- orange doodles -->
-            <path d="M92 36 q10 -14 22 0 q10 -14 22 0" fill="none" stroke="#e2672f" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M190 36 q10 -14 22 0 q10 -14 22 0" fill="none" stroke="#e2672f" stroke-width="3.5" stroke-linecap="round"/>
-            <use href="#star" fill="#e2672f" transform="translate(26 82)"/>
-            <use href="#star" fill="#e2672f" transform="translate(266 176) scale(.9)"/>
           </svg>
         </button>
 
-        <!-- LETTER -->
+        <!-- LETTER: airmail envelope, wax seal -->
         <button class="hotspot item-letter" id="item-letter" data-item="letter" aria-label="Letter">
-          <svg viewBox="-10 -6 340 276" aria-hidden="true">
-            <!-- paper -->
-            <g transform="rotate(7 225 114)">
-              <rect x="150" y="14" width="150" height="200" rx="14" fill="#f6e4cc" stroke="#f6e4cc" stroke-width="26" stroke-linejoin="round"/>
-              <rect x="150" y="14" width="150" height="200" rx="14" fill="#f4e7c9"/>
-              <rect x="150" y="14" width="150" height="200" rx="14" fill="url(#dotsS)" opacity=".55"/>
-              <g stroke="#7a5a34" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6">
-                <path d="M172 52 q10 -8 20 0 t20 0 t20 0 t20 0"/>
-                <path d="M172 82 q10 -8 20 0 t20 0 t20 0 t20 0 t10 0"/>
-                <path d="M172 112 q10 -8 20 0 t20 0 t20 0"/>
-                <path d="M172 142 q10 -8 20 0 t20 0 t20 0 t20 0"/>
-                <path d="M172 172 q10 -8 20 0 t20 0"/>
+          <svg viewBox="0 0 340 280" aria-hidden="true">
+            <defs>
+              <linearGradient id="lPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6ecd2"/><stop offset="1" stop-color="#e2d1a6"/></linearGradient>
+              <linearGradient id="lEnv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0bc"/><stop offset="1" stop-color="#d8c293"/></linearGradient>
+              <linearGradient id="lFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e6c6"/><stop offset="1" stop-color="#d4bd8a"/></linearGradient>
+              <radialGradient id="lWax" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#d4604f"/><stop offset=".55" stop-color="#8f2b24"/><stop offset="1" stop-color="#5a1713"/></radialGradient>
+              <radialGradient id="lLeaf" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#a6b383"/><stop offset="1" stop-color="#66774a"/></radialGradient>
+              <pattern id="airmail" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="9" height="18" fill="#b2473b"/><rect x="9" width="9" height="18" fill="#365a7d"/>
+              </pattern>
+              <filter id="lBlur"><feGaussianBlur stdDeviation="4"/></filter>
+            </defs>
+
+            <!-- folded letter behind -->
+            <g transform="rotate(7 215 105)">
+              <rect x="128" y="20" width="184" height="176" rx="3" fill="rgba(0,0,0,.35)" transform="translate(0 7)" filter="url(#lBlur)"/>
+              <rect x="128" y="14" width="184" height="176" rx="3" fill="url(#lPaper)" stroke="#bda878" stroke-width="1"/>
+              <path d="M128 100 H312" stroke="rgba(120,90,40,.25)" stroke-width="1.5"/>
+              <g stroke="#4a3626" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".55">
+                <path d="M148 40 q8 -7 16 0 t16 0 t16 0 t16 0 t16 0"/>
+                <path d="M148 62 q8 -7 16 0 t16 0 t16 0 t16 0 t16 0 t10 0"/>
+                <path d="M148 84 q8 -7 16 0 t16 0 t16 0"/>
               </g>
             </g>
-            <!-- leaves behind envelope -->
-            <g>
-              <ellipse cx="38" cy="62" rx="12" ry="36" transform="rotate(-35 38 62)" fill="#f6e4cc" stroke="#f6e4cc" stroke-width="12"/>
-              <ellipse cx="38" cy="62" rx="12" ry="36" transform="rotate(-35 38 62)" fill="#cfd8a8"/>
-              <ellipse cx="38" cy="62" rx="12" ry="36" transform="rotate(-35 38 62)" fill="url(#dotsG)"/>
-              <ellipse cx="72" cy="40" rx="10" ry="30" transform="rotate(10 72 40)" fill="#f6e4cc" stroke="#f6e4cc" stroke-width="12"/>
-              <ellipse cx="72" cy="40" rx="10" ry="30" transform="rotate(10 72 40)" fill="#cfd8a8"/>
-              <ellipse cx="72" cy="40" rx="10" ry="30" transform="rotate(10 72 40)" fill="url(#dotsG)"/>
-            </g>
+
             <!-- envelope -->
-            <g transform="rotate(-9 115 150)">
-              <rect x="20" y="80" width="190" height="140" rx="8" fill="#f6e4cc" stroke="#f6e4cc" stroke-width="26" stroke-linejoin="round"/>
-              <rect x="20" y="80" width="190" height="140" rx="8" fill="#efe0bd"/>
-              <rect x="20" y="80" width="190" height="140" rx="8" fill="url(#dotsS)"/>
-              <path d="M20 88 L115 160 L210 88" fill="#f8eed6" stroke="#8a6a3c" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M20 88 L115 160 L210 88 Z" fill="url(#dotsS)" opacity=".6"/>
-              <path d="M20 218 L90 150 M210 218 L140 150" stroke="#8a6a3c" stroke-width="2.5" opacity=".6"/>
-              <circle cx="115" cy="158" r="22" fill="#8a3f22"/>
-              <circle cx="115" cy="158" r="14" fill="none" stroke="#5e2a14" stroke-width="3"/>
-              <circle cx="108" cy="150" r="5" fill="#c0714c" opacity=".7"/>
-              <g fill="#a3302f"><circle cx="86" cy="124" r="3"/><circle cx="94" cy="118" r="3"/><circle cx="100" cy="126" r="3"/><circle cx="92" cy="130" r="2.5"/></g>
+            <g transform="rotate(-7 134 160)">
+              <rect x="14" y="78" width="240" height="168" rx="3" fill="rgba(0,0,0,.4)" transform="translate(0 8)" filter="url(#lBlur)"/>
+              <rect x="14" y="74" width="240" height="168" rx="3" fill="url(#lEnv)" stroke="#a88f5e" stroke-width="1.2"/>
+              <rect x="22" y="82" width="224" height="152" fill="none" stroke="#efe0bc" stroke-width="12"/>
+              <rect x="22" y="82" width="224" height="152" fill="none" stroke="url(#airmail)" stroke-width="7"/>
+              <path d="M16 236 L112 160 M252 236 L156 160" stroke="#a88f5e" stroke-width="1.4" opacity=".55"/>
+              <!-- flap -->
+              <path d="M14 76 L134 168 L254 76 Z" fill="rgba(0,0,0,.28)" transform="translate(0 6)" filter="url(#lBlur)"/>
+              <path d="M14 76 L134 168 L254 76 Z" fill="url(#lFlap)" stroke="#a88f5e" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M30 82 L134 160 L238 82" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+
+              <!-- address -->
+              <text x="50" y="222" font-family="'Pinyon Script', cursive" font-size="26" fill="#4a3626" opacity=".85">For you</text>
+
+              <!-- stamp + postmark -->
+              <g transform="rotate(4 220 120)">
+                <rect x="190" y="92" width="44" height="52" fill="#d3dcc3" stroke="#f6ecd2" stroke-width="5" stroke-dasharray="3 2.2"/>
+                <rect x="195" y="97" width="34" height="42" fill="#bdcca4"/>
+                <circle cx="212" cy="112" r="6" fill="#f2d78c"/>
+                <path d="M195 139 Q205 122 212 130 T229 126 V139Z" fill="#7d9462"/>
+                <g stroke="#2f3a52" stroke-width="1.6" fill="none" opacity=".55">
+                  <circle cx="190" cy="118" r="20"/>
+                  <path d="M158 108 q8 -5 16 0 t16 0 M158 118 q8 -5 16 0 t16 0 M158 128 q8 -5 16 0 t16 0"/>
+                </g>
+              </g>
+
+              <!-- wax seal -->
+              <path d="M134 128 C150 125 164 134 165 151 C170 166 156 183 139 185 C121 188 104 177 103 160 C100 142 116 130 134 128Z" fill="rgba(0,0,0,.4)" transform="translate(2 5)" filter="url(#lBlur)"/>
+              <path d="M134 128 C150 125 164 134 165 151 C170 166 156 183 139 185 C121 188 104 177 103 160 C100 142 116 130 134 128Z" fill="url(#lWax)"/>
+              <circle cx="134" cy="157" r="19" fill="none" stroke="rgba(30,5,5,.4)" stroke-width="2"/>
+              <circle cx="134" cy="157" r="19" fill="none" stroke="rgba(255,190,170,.25)" stroke-width="1" transform="translate(1 1)"/>
+              <text x="134" y="166" text-anchor="middle" font-size="24" fill="rgba(50,8,8,.55)">❦</text>
+              <ellipse cx="122" cy="142" rx="9" ry="5" fill="#fff" opacity=".28" transform="rotate(-30 122 142)"/>
             </g>
-            <!-- bottom leaf sprig -->
-            <ellipse cx="258" cy="232" rx="9" ry="26" transform="rotate(40 258 232)" fill="#cfd8a8" stroke="#f6e4cc" stroke-width="8"/>
-            <ellipse cx="258" cy="232" rx="9" ry="26" transform="rotate(40 258 232)" fill="url(#dotsG)"/>
+
+            <!-- dried sprig -->
+            <g transform="translate(236 232) rotate(32)">
+              <path d="M0 0 C6 -28 4 -56 12 -84" stroke="#6e7e52" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="-4" cy="-24" rx="12" ry="5" transform="rotate(-40 -4 -24)" fill="url(#lLeaf)"/>
+              <ellipse cx="12" cy="-42" rx="12" ry="5" transform="rotate(35 12 -42)" fill="url(#lLeaf)"/>
+              <ellipse cx="2" cy="-60" rx="11" ry="4.5" transform="rotate(-35 2 -60)" fill="url(#lLeaf)"/>
+              <g fill="#c58b82"><circle cx="12" cy="-88" r="6"/><circle cx="3" cy="-80" r="4.5"/><circle cx="21" cy="-80" r="4.5"/></g>
+              <g fill="#e9cc86"><circle cx="12" cy="-88" r="2"/></g>
+            </g>
           </svg>
         </button>
 
-        <!-- CAMERA -->
+        <!-- CAMERA: 35mm rangefinder -->
         <button class="hotspot item-camera" id="item-camera" data-item="camera" aria-label="Camera">
-          <svg viewBox="-10 -4 360 248" aria-hidden="true">
+          <svg viewBox="0 0 360 250" aria-hidden="true">
             <defs>
-              <rect id="camBody" x="20" y="44" width="300" height="164" rx="24"/>
-              <clipPath id="camClip"><use href="#camBody"/></clipPath>
+              <linearGradient id="kChrome" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbfbf7"/><stop offset=".3" stop-color="#cdcdc6"/><stop offset=".55" stop-color="#8f8f89"/><stop offset=".8" stop-color="#e3e3dd"/><stop offset="1" stop-color="#a8a8a2"/>
+              </linearGradient>
+              <linearGradient id="kLeather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#413b36"/><stop offset="1" stop-color="#1b1816"/></linearGradient>
+              <radialGradient id="kMount" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#f4f4f0"/><stop offset=".5" stop-color="#a3a39d"/><stop offset="1" stop-color="#5d5d58"/></radialGradient>
+              <radialGradient id="kBarrel" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#46433f"/><stop offset="1" stop-color="#121110"/></radialGradient>
+              <radialGradient id="kGlass" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#34496a"/><stop offset=".45" stop-color="#111a28"/><stop offset=".8" stop-color="#2b2142"/><stop offset="1" stop-color="#07070b"/></radialGradient>
+              <linearGradient id="kWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d3d46"/><stop offset="1" stop-color="#0a1014"/></linearGradient>
+              <pattern id="kGrain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="rgba(255,255,255,.09)"/></pattern>
+              <filter id="kBlur"><feGaussianBlur stdDeviation="5"/></filter>
             </defs>
-            <g transform="rotate(-6 170 126)">
-              <use href="#camBody" fill="#dfe4d6" stroke="#dfe4d6" stroke-width="26" stroke-linejoin="round"/>
-              <use href="#camBody" fill="#c9cdbf"/>
-              <g clip-path="url(#camClip)">
-                <rect x="20" y="44" width="300" height="164" fill="url(#dotsM)"/>
-                <rect x="20" y="150" width="300" height="60" fill="url(#dotsD)" opacity=".8"/>
-                <rect x="20" y="44" width="60" height="164" fill="url(#dotsD)" opacity=".6"/>
-              </g>
-              <!-- shutter -->
-              <rect x="72" y="30" width="38" height="18" rx="3" fill="#f0b030" transform="rotate(8 90 40)"/>
-              <!-- flash -->
-              <rect x="44" y="72" width="40" height="24" rx="4" fill="#f6e4cc"/>
-              <rect x="44" y="72" width="40" height="24" rx="4" fill="url(#dotsS)"/>
+            <g transform="rotate(-5 180 125)">
+              <rect x="26" y="82" width="312" height="140" rx="14" fill="rgba(0,0,0,.4)" filter="url(#kBlur)"/>
+              <!-- strap lugs -->
+              <rect x="12" y="104" width="16" height="16" rx="4" fill="url(#kChrome)" stroke="#6e6e69"/><rect x="332" y="104" width="16" height="16" rx="4" fill="url(#kChrome)" stroke="#6e6e69"/>
+              <!-- leather body -->
+              <rect x="24" y="70" width="312" height="140" rx="14" fill="url(#kLeather)" stroke="#59534c" stroke-width="1.5"/>
+              <rect x="24" y="70" width="312" height="140" rx="14" fill="url(#kGrain)"/>
+              <circle cx="58" cy="132" r="4.5" fill="#a64b3a" stroke="#5a1d14"/>
+              <!-- bottom plate -->
+              <rect x="24" y="196" width="312" height="18" rx="8" fill="url(#kChrome)" stroke="#6e6e69"/>
+              <!-- top plate -->
+              <rect x="24" y="44" width="312" height="44" rx="10" fill="url(#kChrome)" stroke="#6e6e69" stroke-width="1.2"/>
+              <path d="M34 52 H326" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+              <!-- rewind knob -->
+              <rect x="46" y="28" width="36" height="18" rx="3" fill="url(#kChrome)" stroke="#6e6e69"/>
+              <path d="M52 29 V45 M58 29 V45 M64 29 V45 M70 29 V45 M76 29 V45" stroke="#6e6e69" stroke-width="1.5"/>
+              <!-- shutter button -->
+              <circle cx="302" cy="40" r="13" fill="url(#kMount)" stroke="#5d5d58"/><circle cx="302" cy="40" r="7" fill="#d8d8d2" stroke="#7d7d78"/>
+              <!-- advance lever -->
+              <rect x="318" y="46" width="30" height="8" rx="4" fill="url(#kChrome)" stroke="#6e6e69" transform="rotate(-18 322 50)"/>
+              <!-- finder windows -->
+              <rect x="98" y="52" width="50" height="28" rx="5" fill="url(#kWin)" stroke="#55554f" stroke-width="2"/>
+              <path d="M104 74 L122 56 M118 76 L138 56" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+              <rect x="156" y="56" width="22" height="20" rx="4" fill="url(#kWin)" stroke="#55554f" stroke-width="2"/>
+              <rect x="186" y="56" width="28" height="20" rx="4" fill="url(#kWin)" stroke="#55554f" stroke-width="2"/>
+              <rect x="192" y="61" width="16" height="10" fill="none" stroke="#fff" stroke-opacity=".4"/>
+
               <!-- lens -->
-              <circle cx="218" cy="128" r="62" fill="#f6e4cc"/>
-              <circle cx="218" cy="128" r="56" fill="#2f2d2b"/>
-              <circle cx="218" cy="128" r="56" fill="url(#dotsM)" opacity=".55"/>
-              <circle cx="218" cy="128" r="36" fill="#1c1b1a"/>
-              <circle cx="218" cy="128" r="36" fill="url(#dotsD)" opacity=".5"/>
-              <circle cx="205" cy="114" r="9" fill="#f6e4cc" opacity=".85"/>
-              <circle cx="218" cy="128" r="68" fill="none" stroke="#f0b030" stroke-width="7" stroke-linecap="round" stroke-dasharray="230 200" transform="rotate(150 218 128)"/>
-              <circle cx="218" cy="128" r="46" fill="none" stroke="#f0b030" stroke-width="5" stroke-linecap="round" stroke-dasharray="90 200" transform="rotate(-30 218 128)"/>
-              <rect x="262" y="164" width="44" height="28" rx="3" fill="#f0b030"/>
+              <circle cx="216" cy="146" r="66" fill="rgba(0,0,0,.35)" transform="translate(0 5)" filter="url(#kBlur)"/>
+              <circle cx="216" cy="144" r="64" fill="url(#kMount)" stroke="#5d5d58" stroke-width="1.5"/>
+              <circle cx="216" cy="144" r="57" fill="none" stroke="#242321" stroke-width="9" stroke-dasharray="2.2 3"/>
+              <circle cx="216" cy="144" r="50" fill="url(#kBarrel)" stroke="#8d8d88" stroke-width="1.5"/>
+              <circle cx="216" cy="144" r="41" fill="none" stroke="#8d8d88" stroke-width="2"/>
+              <circle cx="216" cy="144" r="35" fill="url(#kGlass)"/>
+              <path d="M193 132 A28 28 0 0 1 218 116" fill="none" stroke="#8fd0ff" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M240 160 A26 26 0 0 1 222 172" fill="none" stroke="#c78bff" stroke-opacity=".4" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="203" cy="130" rx="12" ry="6.5" fill="#fff" opacity=".5" transform="rotate(-35 203 130)"/>
+              <circle cx="232" cy="160" r="3.5" fill="#fff" opacity=".28"/>
             </g>
           </svg>
         </button>
@@ -231,7 +357,6 @@
   <aside id="musicbox" class="musicbox" aria-label="Music box">
     <div class="box-body">
       <div class="vinyl" id="vinyl" role="button" tabindex="0" aria-label="Play or pause music">
-        <div class="grooves"></div>
         <div class="label"><span>♪</span></div>
       </div>
       <div class="tonearm" id="tonearm"></div>
@@ -245,6 +370,10 @@
   </aside>
 
   <audio id="player" preload="auto"></audio>
+
+  <!-- vintage film overlay -->
+  <div class="film" aria-hidden="true"></div>
+
   <script src="script.js"></script>
 </body>
 </html>

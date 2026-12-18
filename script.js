@@ -22,23 +22,47 @@ const ACTIONS = {
    Helpers
    ========================================================= */
 const $ = (id) => document.getElementById(id);
+const rand = (a, b) => a + Math.random() * (b - a);
 
-/* ---------- Magical background ---------- */
-(function makeSparkles() {
+/* ---------- Morning ambience: dust motes in the sunlight ---------- */
+(function makeMotes() {
   const box = $("sparkles");
-  for (let i = 0; i < 70; i++) {
-    const s = document.createElement("div");
-    s.className = "spark";
-    const size = Math.random() * 3 + 1;
-    s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${size}px;height:${size}px;--d:${3 + Math.random() * 4}s;--delay:${Math.random() * 5}s`;
-    box.appendChild(s);
+  for (let i = 0; i < 40; i++) {
+    const m = document.createElement("div");
+    m.className = "mote";
+    const size = rand(3, 9);
+    m.style.cssText =
+      `left:${rand(0, 100)}%;top:${rand(20, 100)}%;width:${size}px;height:${size}px;` +
+      `--d:${rand(12, 24)}s;--delay:${rand(0, 8)}s`;
+    box.appendChild(m);
   }
-  for (let i = 0; i < 14; i++) {
-    const f = document.createElement("div");
-    f.className = "spark firefly";
-    f.style.cssText = `left:${Math.random() * 100}%;top:${40 + Math.random() * 60}%;width:6px;height:6px;--d:${10 + Math.random() * 10}s;--delay:${Math.random() * 6}s`;
-    box.appendChild(f);
-  }
+})();
+
+/* ---------- Foreground grass blades (intro backdrop) ---------- */
+(function makeBlades() {
+  const svg = $("blades");
+  const NS = "http://www.w3.org/2000/svg";
+  const layers = [
+    { count: 140, min: 40,  max: 110, colors: ["#7a9a55", "#86a360", "#6f8f4c"], blur: 1.2 },
+    { count: 160, min: 60,  max: 150, colors: ["#5d7d3b", "#678a40", "#4f6f33"], blur: 0 },
+  ];
+  layers.forEach((L) => {
+    const g = document.createElementNS(NS, "g");
+    if (L.blur) g.setAttribute("style", `filter: blur(${L.blur}px)`);
+    for (let i = 0; i < L.count; i++) {
+      const x = (i / L.count) * 1460 - 10 + rand(-5, 5);
+      const h = rand(L.min, L.max);
+      const bend = rand(-18, 18);
+      const w = rand(4, 8);
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d",
+        `M${x} 200 Q${x + bend * 0.2} ${200 - h * 0.6} ${x + bend} ${200 - h} ` +
+        `Q${x + w + bend * 0.3} ${200 - h * 0.5} ${x + w} 200 Z`);
+      p.setAttribute("fill", L.colors[Math.floor(rand(0, L.colors.length))]);
+      g.appendChild(p);
+    }
+    svg.appendChild(g);
+  });
 })();
 
 /* =========================================================
@@ -67,7 +91,10 @@ function play() {
   player.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
 }
 function pause() { player.pause(); setPlaying(false); }
-function toggle() { player.paused ? play() : pause(); }
+function toggle() {
+  if (!SONGS.length) { setPlaying(!musicbox.classList.contains("playing")); return; }
+  player.paused ? play() : pause();
+}
 
 function next() { loadSong(songIndex + 1); play(); }
 function prev() { loadSong(songIndex - 1); play(); }
@@ -86,7 +113,7 @@ function revealMusicBox() {
   loadSong(0);
   // Opening the card is a user click, so browsers allow autoplay here.
   play();
-  // If there are no songs yet, still let the vinyl spin for the vibe.
+  // If there are no songs yet, still let the vinyl spin.
   if (!SONGS.length) setPlaying(true);
 }
 
@@ -100,7 +127,7 @@ function openCard() {
   if (opened) return;
   opened = true;
   card.classList.add("open");
-  setTimeout(revealMusicBox, 700);
+  setTimeout(revealMusicBox, 800);
 }
 $("leaf").addEventListener("click", openCard);
 
@@ -123,9 +150,8 @@ $("btn-retry").addEventListener("click", () => noModal.classList.add("hidden"));
    Lock code
    ========================================================= */
 const digits = [0, 0, 0, 0];
-const wheelEls = document.querySelectorAll(".wheel");
 
-wheelEls.forEach((w) => {
+document.querySelectorAll(".wheel").forEach((w) => {
   const i = Number(w.dataset.i);
   const span = w.querySelector("span");
   const set = (d) => { digits[i] = (d + 10) % 10; span.textContent = digits[i]; };
@@ -139,7 +165,7 @@ const lockMsg = $("lock-msg");
 $("btn-unlock").addEventListener("click", () => {
   if (digits.join("") === SECRET_CODE) {
     wheelsBox.classList.add("good");
-    lockMsg.textContent = "Click! The box opens…";
+    lockMsg.textContent = "Click. The box opens…";
     setTimeout(showPicnic, 1100);
   } else {
     wheelsBox.classList.remove("shake");
@@ -157,30 +183,32 @@ function showPicnic() {
   $("scene-card").classList.remove("active");
   setTimeout(() => {
     $("scene-picnic").classList.add("active");
-    setTimeout(() => $("stage").classList.add("ready"), 1300);
-  }, 700);
+    setTimeout(() => $("stage").classList.add("ready"), 1500);
+  }, 800);
 }
 
-function sparkleBurst(el) {
+// Petals scatter when an item is tapped
+function petalBurst(el) {
   const stage = $("stage");
   const s = stage.getBoundingClientRect();
   const r = el.getBoundingClientRect();
   const cx = r.left - s.left + r.width / 2;
   const cy = r.top - s.top + r.height / 2;
-  const icons = ["✦", "✧", "✿", "❀", "♡"];
-  for (let i = 0; i < 12; i++) {
-    const b = document.createElement("span");
-    b.className = "burst";
-    b.textContent = icons[i % icons.length];
-    const angle = (Math.PI * 2 * i) / 12;
-    const dist = 70 + Math.random() * 60;
-    b.style.left = cx + "px";
-    b.style.top = cy + "px";
-    b.style.setProperty("--x", Math.cos(angle) * dist + "px");
-    b.style.setProperty("--y", Math.sin(angle) * dist + "px");
-    b.style.color = i % 2 ? "#f6d58a" : "#f3b8c9";
-    stage.appendChild(b);
-    setTimeout(() => b.remove(), 950);
+  const colors = ["#e8b8b0", "#f3e6c8", "#e7c76a", "#c98e84", "#fff8e6"];
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement("span");
+    p.className = "petal";
+    const angle = (Math.PI * 2 * i) / 14 + rand(-0.2, 0.2);
+    const dist = rand(70, 140);
+    p.style.left = cx + "px";
+    p.style.top = cy + "px";
+    p.style.setProperty("--x", Math.cos(angle) * dist + "px");
+    p.style.setProperty("--y", Math.sin(angle) * dist + 30 + "px"); // petals drift down
+    p.style.setProperty("--s", rand(9, 15) + "px");
+    p.style.setProperty("--rot", rand(-300, 300) + "deg");
+    p.style.setProperty("--c", colors[i % colors.length]);
+    stage.appendChild(p);
+    setTimeout(() => p.remove(), 1150);
   }
 }
 
@@ -189,7 +217,7 @@ document.querySelectorAll(".hotspot").forEach((el) => {
     el.classList.remove("clicked");
     void el.offsetWidth;
     el.classList.add("clicked");
-    sparkleBurst(el);
+    petalBurst(el);
     const fn = ACTIONS[el.dataset.item];
     if (fn) setTimeout(fn, 500);
   });
