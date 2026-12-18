@@ -77,12 +77,153 @@
   </div>
 
   <!-- ============ SCENE 2: THE PICNIC ============ -->
+  <!-- shared SVG defs (halftone dot patterns + flower petals) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="dotsL" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="1.1" fill="#2b2220"/></pattern>
+      <pattern id="dotsM" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="1.9" fill="#2b2220"/></pattern>
+      <pattern id="dotsD" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="3" fill="#241c1c"/></pattern>
+      <pattern id="dotsS" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3" cy="3" r="1.4" fill="#8a6a3c"/></pattern>
+      <pattern id="dotsG" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3" cy="3" r="1.6" fill="#6f8a45"/></pattern>
+      <polygon id="star" points="22,0 8.3,3.4 15.6,15.6 3.4,8.3 0,22 -3.4,8.3 -15.6,15.6 -8.3,3.4 -22,0 -8.3,-3.4 -15.6,-15.6 -3.4,-8.3 0,-22 3.4,-8.3 15.6,-15.6 8.3,-3.4"/>
+      <ellipse id="petalDaisy" cx="0" cy="-58" rx="14" ry="38" fill="#fff" stroke="#dcdcdc" stroke-width="1.5"/>
+      <ellipse id="petalAster" cx="0" cy="-56" rx="9" ry="38" fill="#9aa6f2" stroke="#7d89dd" stroke-width="1.5"/>
+      <ellipse id="petalHibiscus" cx="0" cy="-46" rx="34" ry="48" fill="#f8e68f" stroke="#e3cd6a" stroke-width="2"/>
+    </defs>
+  </svg>
+
   <main id="scene-picnic" class="scene">
-    <div class="stage" id="stage">
-      <img src="picnic.jpg" alt="Picnic blanket with a game controller, a letter and a camera" class="stage-img" />
-      <button class="hotspot" id="item-controller" data-item="controller" aria-label="Game controller"></button>
-      <button class="hotspot" id="item-letter" data-item="letter" aria-label="Letter"></button>
-      <button class="hotspot" id="item-camera" data-item="camera" aria-label="Camera"></button>
+    <div class="grass">
+
+      <!-- flowers -->
+      <svg class="flower f-daisy" viewBox="-100 -100 200 200" aria-hidden="true">
+        <g><use href="#petalDaisy"/><use href="#petalDaisy" transform="rotate(30)"/><use href="#petalDaisy" transform="rotate(60)"/><use href="#petalDaisy" transform="rotate(90)"/><use href="#petalDaisy" transform="rotate(120)"/><use href="#petalDaisy" transform="rotate(150)"/><use href="#petalDaisy" transform="rotate(180)"/><use href="#petalDaisy" transform="rotate(210)"/><use href="#petalDaisy" transform="rotate(240)"/><use href="#petalDaisy" transform="rotate(270)"/><use href="#petalDaisy" transform="rotate(300)"/><use href="#petalDaisy" transform="rotate(330)"/></g>
+        <circle r="28" fill="#f5c21b"/><circle r="28" fill="url(#dotsS)" opacity=".5"/>
+      </svg>
+      <svg class="flower f-aster" viewBox="-100 -100 200 200" aria-hidden="true">
+        <g><use href="#petalAster"/><use href="#petalAster" transform="rotate(30)"/><use href="#petalAster" transform="rotate(60)"/><use href="#petalAster" transform="rotate(90)"/><use href="#petalAster" transform="rotate(120)"/><use href="#petalAster" transform="rotate(150)"/><use href="#petalAster" transform="rotate(180)"/><use href="#petalAster" transform="rotate(210)"/><use href="#petalAster" transform="rotate(240)"/><use href="#petalAster" transform="rotate(270)"/><use href="#petalAster" transform="rotate(300)"/><use href="#petalAster" transform="rotate(330)"/></g>
+        <circle r="20" fill="#f7d23b"/>
+      </svg>
+      <svg class="flower f-hibiscus" viewBox="-100 -100 200 200" aria-hidden="true">
+        <g><use href="#petalHibiscus"/><use href="#petalHibiscus" transform="rotate(72)"/><use href="#petalHibiscus" transform="rotate(144)"/><use href="#petalHibiscus" transform="rotate(216)"/><use href="#petalHibiscus" transform="rotate(288)"/></g>
+        <circle r="15" fill="#b3202f"/><circle r="6" fill="#f2c94c"/>
+        <path d="M0 0 L0 -34" stroke="#d9a62b" stroke-width="3"/><circle cy="-36" r="5" fill="#f2c94c"/>
+      </svg>
+
+      <!-- the blanket -->
+      <div class="blanket stage" id="stage">
+
+        <!-- CONTROLLER -->
+        <button class="hotspot item-controller" id="item-controller" data-item="controller" aria-label="Game controller">
+          <svg viewBox="-12 -12 344 244" aria-hidden="true">
+            <defs>
+              <path id="ctrlBody" d="M70 40 C100 22 220 22 250 40 C285 60 310 150 292 190 C280 214 248 210 232 182 C220 160 205 150 160 150 C115 150 100 160 88 182 C72 210 40 214 28 190 C10 150 35 60 70 40 Z"/>
+              <clipPath id="ctrlClip"><use href="#ctrlBody"/></clipPath>
+            </defs>
+            <use href="#ctrlBody" fill="#f6e4cc" stroke="#f6e4cc" stroke-width="26" stroke-linejoin="round"/>
+            <use href="#ctrlBody" fill="#f1dcc0"/>
+            <g clip-path="url(#ctrlClip)">
+              <rect width="320" height="220" fill="url(#dotsL)"/>
+              <ellipse cx="52" cy="172" rx="26" ry="40" fill="url(#dotsD)"/>
+              <ellipse cx="268" cy="172" rx="26" ry="40" fill="url(#dotsD)"/>
+              <ellipse cx="160" cy="150" rx="70" ry="18" fill="url(#dotsM)"/>
+            </g>
+            <!-- d-pad -->
+            <path d="M82 66 h26 v18 h18 v26 h-18 v18 h-26 v-18 h-18 v-26 h18 z" fill="#f6e4cc" opacity=".85"/>
+            <path d="M82 66 h26 v18 h18 v26 h-18 v18 h-26 v-18 h-18 v-26 h18 z" fill="url(#dotsD)"/>
+            <!-- buttons -->
+            <g fill="#f6e4cc"><circle cx="232" cy="64" r="15"/><circle cx="256" cy="92" r="15"/><circle cx="232" cy="120" r="15"/><circle cx="208" cy="92" r="15"/></g>
+            <g fill="url(#dotsD)"><circle cx="232" cy="64" r="13"/><circle cx="256" cy="92" r="13"/><circle cx="232" cy="120" r="13"/><circle cx="208" cy="92" r="13"/></g>
+            <!-- sticks -->
+            <circle cx="132" cy="128" r="22" fill="#f6e4cc"/><circle cx="132" cy="128" r="19" fill="url(#dotsD)"/>
+            <circle cx="188" cy="128" r="22" fill="#f6e4cc"/><circle cx="188" cy="128" r="19" fill="url(#dotsD)"/>
+            <!-- orange doodles -->
+            <path d="M92 36 q10 -14 22 0 q10 -14 22 0" fill="none" stroke="#e2672f" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M190 36 q10 -14 22 0 q10 -14 22 0" fill="none" stroke="#e2672f" stroke-width="3.5" stroke-linecap="round"/>
+            <use href="#star" fill="#e2672f" transform="translate(26 82)"/>
+            <use href="#star" fill="#e2672f" transform="translate(266 176) scale(.9)"/>
+          </svg>
+        </button>
+
+        <!-- LETTER -->
+        <button class="hotspot item-letter" id="item-letter" data-item="letter" aria-label="Letter">
+          <svg viewBox="-10 -6 340 276" aria-hidden="true">
+            <!-- paper -->
+            <g transform="rotate(7 225 114)">
+              <rect x="150" y="14" width="150" height="200" rx="14" fill="#f6e4cc" stroke="#f6e4cc" stroke-width="26" stroke-linejoin="round"/>
+              <rect x="150" y="14" width="150" height="200" rx="14" fill="#f4e7c9"/>
+              <rect x="150" y="14" width="150" height="200" rx="14" fill="url(#dotsS)" opacity=".55"/>
+              <g stroke="#7a5a34" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6">
+                <path d="M172 52 q10 -8 20 0 t20 0 t20 0 t20 0"/>
+                <path d="M172 82 q10 -8 20 0 t20 0 t20 0 t20 0 t10 0"/>
+                <path d="M172 112 q10 -8 20 0 t20 0 t20 0"/>
+                <path d="M172 142 q10 -8 20 0 t20 0 t20 0 t20 0"/>
+                <path d="M172 172 q10 -8 20 0 t20 0"/>
+              </g>
+            </g>
+            <!-- leaves behind envelope -->
+            <g>
+              <ellipse cx="38" cy="62" rx="12" ry="36" transform="rotate(-35 38 62)" fill="#f6e4cc" stroke="#f6e4cc" stroke-width="12"/>
+              <ellipse cx="38" cy="62" rx="12" ry="36" transform="rotate(-35 38 62)" fill="#cfd8a8"/>
+              <ellipse cx="38" cy="62" rx="12" ry="36" transform="rotate(-35 38 62)" fill="url(#dotsG)"/>
+              <ellipse cx="72" cy="40" rx="10" ry="30" transform="rotate(10 72 40)" fill="#f6e4cc" stroke="#f6e4cc" stroke-width="12"/>
+              <ellipse cx="72" cy="40" rx="10" ry="30" transform="rotate(10 72 40)" fill="#cfd8a8"/>
+              <ellipse cx="72" cy="40" rx="10" ry="30" transform="rotate(10 72 40)" fill="url(#dotsG)"/>
+            </g>
+            <!-- envelope -->
+            <g transform="rotate(-9 115 150)">
+              <rect x="20" y="80" width="190" height="140" rx="8" fill="#f6e4cc" stroke="#f6e4cc" stroke-width="26" stroke-linejoin="round"/>
+              <rect x="20" y="80" width="190" height="140" rx="8" fill="#efe0bd"/>
+              <rect x="20" y="80" width="190" height="140" rx="8" fill="url(#dotsS)"/>
+              <path d="M20 88 L115 160 L210 88" fill="#f8eed6" stroke="#8a6a3c" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M20 88 L115 160 L210 88 Z" fill="url(#dotsS)" opacity=".6"/>
+              <path d="M20 218 L90 150 M210 218 L140 150" stroke="#8a6a3c" stroke-width="2.5" opacity=".6"/>
+              <circle cx="115" cy="158" r="22" fill="#8a3f22"/>
+              <circle cx="115" cy="158" r="14" fill="none" stroke="#5e2a14" stroke-width="3"/>
+              <circle cx="108" cy="150" r="5" fill="#c0714c" opacity=".7"/>
+              <g fill="#a3302f"><circle cx="86" cy="124" r="3"/><circle cx="94" cy="118" r="3"/><circle cx="100" cy="126" r="3"/><circle cx="92" cy="130" r="2.5"/></g>
+            </g>
+            <!-- bottom leaf sprig -->
+            <ellipse cx="258" cy="232" rx="9" ry="26" transform="rotate(40 258 232)" fill="#cfd8a8" stroke="#f6e4cc" stroke-width="8"/>
+            <ellipse cx="258" cy="232" rx="9" ry="26" transform="rotate(40 258 232)" fill="url(#dotsG)"/>
+          </svg>
+        </button>
+
+        <!-- CAMERA -->
+        <button class="hotspot item-camera" id="item-camera" data-item="camera" aria-label="Camera">
+          <svg viewBox="-10 -4 360 248" aria-hidden="true">
+            <defs>
+              <rect id="camBody" x="20" y="44" width="300" height="164" rx="24"/>
+              <clipPath id="camClip"><use href="#camBody"/></clipPath>
+            </defs>
+            <g transform="rotate(-6 170 126)">
+              <use href="#camBody" fill="#dfe4d6" stroke="#dfe4d6" stroke-width="26" stroke-linejoin="round"/>
+              <use href="#camBody" fill="#c9cdbf"/>
+              <g clip-path="url(#camClip)">
+                <rect x="20" y="44" width="300" height="164" fill="url(#dotsM)"/>
+                <rect x="20" y="150" width="300" height="60" fill="url(#dotsD)" opacity=".8"/>
+                <rect x="20" y="44" width="60" height="164" fill="url(#dotsD)" opacity=".6"/>
+              </g>
+              <!-- shutter -->
+              <rect x="72" y="30" width="38" height="18" rx="3" fill="#f0b030" transform="rotate(8 90 40)"/>
+              <!-- flash -->
+              <rect x="44" y="72" width="40" height="24" rx="4" fill="#f6e4cc"/>
+              <rect x="44" y="72" width="40" height="24" rx="4" fill="url(#dotsS)"/>
+              <!-- lens -->
+              <circle cx="218" cy="128" r="62" fill="#f6e4cc"/>
+              <circle cx="218" cy="128" r="56" fill="#2f2d2b"/>
+              <circle cx="218" cy="128" r="56" fill="url(#dotsM)" opacity=".55"/>
+              <circle cx="218" cy="128" r="36" fill="#1c1b1a"/>
+              <circle cx="218" cy="128" r="36" fill="url(#dotsD)" opacity=".5"/>
+              <circle cx="205" cy="114" r="9" fill="#f6e4cc" opacity=".85"/>
+              <circle cx="218" cy="128" r="68" fill="none" stroke="#f0b030" stroke-width="7" stroke-linecap="round" stroke-dasharray="230 200" transform="rotate(150 218 128)"/>
+              <circle cx="218" cy="128" r="46" fill="none" stroke="#f0b030" stroke-width="5" stroke-linecap="round" stroke-dasharray="90 200" transform="rotate(-30 218 128)"/>
+              <rect x="262" y="164" width="44" height="28" rx="3" fill="#f0b030"/>
+            </g>
+          </svg>
+        </button>
+
+      </div>
     </div>
   </main>
 

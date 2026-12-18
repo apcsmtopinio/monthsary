@@ -62,7 +62,7 @@ body {
 
 /* ---------- Scenes ---------- */
 .scene {
-  position: fixed; inset: 0; z-index: 1;
+  position: fixed; inset: 0; height: 100dvh; z-index: 1;
   display: grid; place-items: center;
   opacity: 0; pointer-events: none;
   transition: opacity 1.2s ease;
@@ -72,7 +72,7 @@ body {
 /* ---------- Card ---------- */
 .card-wrap { perspective: 1800px; }
 .card {
-  --w: min(340px, 78vw);
+  --w: min(340px, 78vw, 52vh);
   --h: calc(var(--w) * 1.38);
   position: relative;
   width: var(--w); height: var(--h);
@@ -203,48 +203,92 @@ body {
 .angry-fallback { font-size: 6rem; animation: shake .5s infinite; }
 @keyframes pop { from { transform: scale(.6); opacity: 0; } }
 
-/* ---------- Picnic stage ---------- */
-.stage {
-  position: relative;
-  width: min(100vw, calc(100vh * 16 / 9));
-  aspect-ratio: 16 / 9;
+/* ---------- Picnic scene (built, not an image) ---------- */
+#scene-picnic { background: none; }
+.grass {
+  position: absolute; inset: 0; overflow: hidden;
+  display: grid; place-items: center;
+  background:
+    repeating-linear-gradient(100deg, rgba(255,255,255,.05) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(80deg, rgba(0,60,0,.10) 0 2px, transparent 2px 7px),
+    radial-gradient(ellipse at 50% 40%, #7cc152, #4f9a2e 70%, #3f8325);
 }
-.stage-img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
 
+/* flowers */
+.flower { position: absolute; filter: drop-shadow(0 6px 6px rgba(0,0,0,.3)); transform-origin: center; animation: sway 7s ease-in-out infinite; }
+.f-daisy    { left: -7vmin;  bottom: 6%;  width: clamp(110px, 22vmin, 240px); }
+.f-aster    { right: -6vmin; top: -5vmin; width: clamp(100px, 20vmin, 220px); animation-delay: -2s; }
+.f-hibiscus { right: -7vmin; top: 46%;    width: clamp(90px, 17vmin, 190px);  animation-delay: -4s; }
+@keyframes sway { 50% { transform: rotate(5deg) scale(1.03); } }
+
+/* gingham blanket */
+.blanket {
+  position: relative;
+  width: min(92vw, calc(82vh * 1.333), 1100px);
+  aspect-ratio: 4 / 3;
+  transform: rotate(-1.2deg);
+  background:
+    repeating-linear-gradient(0deg,  rgba(214,52,44,.62) 0 4.2%, transparent 4.2% 8.4%),
+    repeating-linear-gradient(90deg, rgba(214,52,44,.62) 0 4.2%, transparent 4.2% 8.4%),
+    #fffaf5;
+  background-size: 100% 100%;
+  box-shadow: 0 24px 50px rgba(0,0,0,.4), 0 0 0 5px rgba(255,255,255,.85) inset, 0 0 0 6px rgba(200,50,44,.35) inset;
+  border-radius: 3px;
+}
+.blanket::after { /* woven texture */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 3px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.14) 0 1px, transparent 1px 3px);
+}
+
+/* clickable stickers */
 .hotspot {
-  position: absolute; background: transparent; border: none; cursor: pointer;
-  border-radius: 24px;
+  position: absolute; z-index: 2;
+  background: none; border: none; cursor: pointer; padding: 0;
+  transform: rotate(var(--r, 0deg));
   transition: transform .3s cubic-bezier(.3,1.6,.5,1), filter .3s;
   -webkit-tap-highlight-color: transparent;
 }
-/* positions are % of the 1920x1080 image */
-#item-controller { left: 12.5%; top: 12%;   width: 31.5%; height: 41%; }
-#item-letter     { left: 50.8%; top: 6%;    width: 34.5%; height: 51%; }
-#item-camera     { left: 26%;   top: 50.5%; width: 33%;   height: 47%; }
+.hotspot svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 7px 5px rgba(0,0,0,.35)); pointer-events: none; }
+.hotspot:hover { transform: rotate(var(--r, 0deg)) scale(1.07); filter: drop-shadow(0 0 14px rgba(255,238,170,.95)); z-index: 3; }
+.hotspot:active { transform: rotate(var(--r, 0deg)) scale(.96); }
+.hotspot:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; border-radius: 16px; }
 
-.hotspot:hover { transform: scale(1.05) rotate(-1.5deg); filter: drop-shadow(0 0 16px rgba(246,213,138,.95)); }
-.hotspot.clicked { animation: wiggle .7s ease; }
-@keyframes wiggle {
-  0%   { transform: scale(1); }
-  20%  { transform: scale(1.12) rotate(-5deg); }
-  40%  { transform: scale(1.08) rotate(5deg); }
-  60%  { transform: scale(1.12) rotate(-3deg); }
-  100% { transform: scale(1); }
-}
-/* gentle idle glimmer so she knows they're tappable */
+.item-controller { --r: -3deg; left: 4%;  top: 5%;     width: 42%; }
+.item-letter     { --r: 2deg;  right: 3%; top: 3%;     width: 41%; }
+.item-camera     { --r: 1deg;  left: 27%; bottom: 3%;  width: 44%; }
+
 .stage.ready .hotspot { animation: idle 3.6s ease-in-out infinite; }
-.stage.ready #item-letter { animation-delay: .6s; }
-.stage.ready #item-camera { animation-delay: 1.2s; }
-@keyframes idle { 50% { filter: drop-shadow(0 0 14px rgba(255,236,170,.85)); transform: translateY(-4px); } }
-.hotspot.clicked { animation: wiggle .7s ease !important; }
+.stage.ready .item-letter { animation-delay: .6s; }
+.stage.ready .item-camera { animation-delay: 1.2s; }
+@keyframes idle {
+  50% { transform: rotate(var(--r, 0deg)) translateY(-5px); filter: drop-shadow(0 0 12px rgba(255,238,170,.85)); }
+}
+.hotspot.clicked, .stage.ready .hotspot.clicked { animation: wiggle .7s ease; }
+@keyframes wiggle {
+  0%   { transform: rotate(var(--r)) scale(1); }
+  20%  { transform: rotate(calc(var(--r) - 6deg)) scale(1.12); }
+  40%  { transform: rotate(calc(var(--r) + 6deg)) scale(1.08); }
+  60%  { transform: rotate(calc(var(--r) - 4deg)) scale(1.12); }
+  100% { transform: rotate(var(--r)) scale(1); }
+}
 
 .burst {
-  position: absolute; pointer-events: none; font-size: 1.6rem;
+  position: absolute; pointer-events: none; font-size: 1.6rem; z-index: 5;
   animation: burst .9s ease-out forwards;
 }
 @keyframes burst {
   from { opacity: 1; transform: translate(0,0) scale(.6); }
   to   { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.4) rotate(120deg); }
+}
+
+/* portrait / phones: tall blanket, items stacked */
+@media (max-aspect-ratio: 1/1), (max-width: 640px) {
+  .blanket { width: min(92vw, calc(80vh * .75)); aspect-ratio: 3 / 4; transform: rotate(-1deg); }
+  .item-controller { left: 4%;  top: 3%;    width: 68%; }
+  .item-letter     { right: 3%; top: 32%;   width: 66%; }
+  .item-camera     { left: 5%;  bottom: 2%; width: 72%; }
+  .f-daisy    { left: -9vmin; bottom: 1%; }
+  .f-hibiscus { top: 40%; right: -10vmin; }
 }
 
 /* ---------- Music box ---------- */
@@ -313,4 +357,25 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- Music box: compact corner player on the picnic ---------- */
+body.picnic-mode .musicbox {
+  top: 10px; bottom: auto; right: 10px; left: auto;
+  width: 112px; padding: 8px 8px 6px;
+  border: 2px solid var(--gold-deep); border-radius: 16px;
+  transform: none;
+}
+body.picnic-mode .box-body { height: 78px; }
+body.picnic-mode .vinyl { width: 68px; height: 68px; }
+body.picnic-mode .tonearm { height: 40px; width: 5px; }
+body.picnic-mode .now { display: none; }
+body.picnic-mode .box-controls button { width: 28px; height: 26px; font-size: .75rem; }
+
+/* small phones */
+@media (max-width: 380px) {
+  .script { font-size: 1.7rem; }
+  .wheel span { width: 30px; font-size: 1.7rem; }
+  .wheels { gap: 6px; }
+  .btn { padding: 9px 20px; }
 }

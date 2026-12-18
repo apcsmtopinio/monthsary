@@ -153,6 +153,7 @@ $("btn-unlock").addEventListener("click", () => {
    Picnic scene
    ========================================================= */
 function showPicnic() {
+  document.body.classList.add("picnic-mode");
   $("scene-card").classList.remove("active");
   setTimeout(() => {
     $("scene-picnic").classList.add("active");
